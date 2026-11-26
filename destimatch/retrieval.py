@@ -1,7 +1,3 @@
-"""打分、排序、理由与 BM25。
-
-TF-IDF 余弦是主模型；二值余弦是消融基线；BM25 用于参数扫描。
-"""
 from __future__ import annotations
 
 from typing import Iterable, Mapping
@@ -10,14 +6,12 @@ import numpy as np
 
 from .corpus import Corpus
 
-
 def _order(scores: np.ndarray, corpus: Corpus, k: int, exclude: Iterable[int] = ()) -> list[int]:
-    """降序；同分按城市名（casefold）再按 geonameid，保证稳定输出。"""
+    """稳定排序候选。"""
     blocked = set(exclude)
     candidates = [i for i in range(corpus.n_cities) if i not in blocked and scores[i] > 0]
     candidates.sort(key=lambda i: (-float(scores[i]), corpus.names[i].casefold(), corpus.city_ids[i]))
     return candidates[:k]
-
 
 def rank_from_scores(
     scores: np.ndarray,
@@ -25,6 +19,7 @@ def rank_from_scores(
     k: int = 10,
     exclude: Iterable[int] = (),
 ) -> list[dict]:
+    """把分数排序成命中。"""
     hits = []
     for rank, i in enumerate(_order(scores, corpus, k, exclude), 1):
         hits.append(
@@ -41,20 +36,19 @@ def rank_from_scores(
         )
     return hits
 
-
 def search_tfidf(
     corpus: Corpus,
     query: np.ndarray,
     k: int = 10,
     exclude: Iterable[int] = (),
 ) -> tuple[list[dict], np.ndarray]:
+    """TF-IDF 检索。"""
     scores = corpus.tfidf @ query
     return rank_from_scores(scores, corpus, k, exclude), scores
 
-
 def binary_matrix(corpus: Corpus) -> np.ndarray:
+    """生成二值矩阵。"""
     return (corpus.counts > 0).astype(np.float32)
-
 
 def search_binary(
     corpus: Corpus,
@@ -62,24 +56,20 @@ def search_binary(
     k: int = 10,
     exclude: Iterable[int] = (),
 ) -> tuple[list[dict], np.ndarray]:
+    """二值余弦检索。"""
     binary = binary_matrix(corpus)
     doc_norm = np.linalg.norm(binary, axis=1)
     doc_norm[doc_norm == 0] = 1.0
     scores = (binary @ query) / doc_norm
-    # query 已归一化；这里等价于二值余弦。
-    return rank_from_scores(scores, corpus, k, exclude), scores
 
+    return rank_from_scores(scores, corpus, k, exclude), scores
 
 def bm25_contrib(
     corpus: Corpus,
     k1: float = 1.2,
     b: float = 0.75,
 ) -> np.ndarray:
-    """返回 (n_cities, n_terms) 的 BM25 词项贡献矩阵。
-
-    文档长度用保留词项的 POI 总数（counts 行和），不是城市 POI 总数；
-    这样与矩阵里实际参与打分的证据一致。
-    """
+    """计算 BM25 词项贡献。"""
     counts = corpus.counts
     lengths = counts.sum(axis=1)
     avgdl = float(lengths.mean()) or 1.0
@@ -87,7 +77,6 @@ def bm25_contrib(
     idf = np.log(1.0 + (n - corpus.df + 0.5) / (corpus.df + 0.5)).astype(np.float32)
     denom = k1 * (1.0 - b + b * lengths[:, None] / avgdl)
     return idf[None, :] * counts * (k1 + 1.0) / (counts + denom)
-
 
 def search_bm25(
     corpus: Corpus,
@@ -98,6 +87,7 @@ def search_bm25(
     b: float = 0.75,
     contrib: np.ndarray | None = None,
 ) -> tuple[list[dict], np.ndarray]:
+    """BM25 检索。"""
     terms = [t for t in prefs if t in corpus.term_index]
     if not terms:
         raise ValueError("BM25 查询没有词表内词项")
@@ -108,17 +98,13 @@ def search_bm25(
     scores = contrib[:, cols] @ weights
     return rank_from_scores(scores, corpus, k, exclude), scores
 
-
 def score_reasons(
     corpus: Corpus,
     city_index: int,
     query: np.ndarray,
     k: int = 3,
 ) -> list[dict]:
-    """共同词项的分项乘积：``doc_weight * query_weight``。
-
-    这是余弦点积里真正来自该词项的贡献，按贡献降序取前 k 个。
-    """
+    """生成共同词项理由。"""
     row = corpus.tfidf[city_index]
     contributions = row * query
     nz = np.nonzero(contributions > 0)[0]
@@ -138,20 +124,19 @@ def score_reasons(
         )
     return out
 
-
 def attach_reasons(
     corpus: Corpus,
     query: np.ndarray,
     hits: list[dict],
     k: int = 3,
 ) -> list[dict]:
+    """给命中附加理由。"""
     for hit in hits:
         hit["reasons"] = score_reasons(corpus, hit["index"], query, k)
     return hits
 
-
 def city_top_terms(corpus: Corpus, city_index: int, k: int = 3, exclude: Iterable[str] = ()) -> list[str]:
-    """城市 TF-IDF 权重最高的词项；链式跳和放宽跳用它扩展查询。"""
+    """取城市高权重词项。"""
     excluded = set(exclude)
     row = corpus.tfidf[city_index]
     order = np.argsort(-row)
@@ -166,7 +151,7 @@ def city_top_terms(corpus: Corpus, city_index: int, k: int = 3, exclude: Iterabl
             break
     return out
 
-
 def jaccard(a: Iterable[str], b: Iterable[str]) -> float:
+    """计算 Jaccard。"""
     sa, sb = set(a), set(b)
     return len(sa & sb) / len(sa | sb) if sa | sb else 1.0

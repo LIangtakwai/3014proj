@@ -1,17 +1,7 @@
 #!/usr/bin/env python3
-"""04 基线检索：余弦打分、排序、理由、查询日志。
-
-用法：
-    python3 04_检索/retrieve.py --city "Venice"
-    python3 04_检索/retrieve.py --prefs "tourism=museum:3,natural=beach:2"
-    python3 04_检索/retrieve.py --prefs "..." --model binary
-    python3 04_检索/retrieve.py --prefs "..." --model bm25 --k1 1.2 --b 0.75
-    python3 04_检索/retrieve.py --city "Venice" --json --no-log
-"""
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sys
 import time
@@ -22,13 +12,13 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from destimatch import config  # noqa: E402
-from destimatch import corpus as corpus_io  # noqa: E402
-from destimatch import query as query_lib  # noqa: E402
-from destimatch import retrieval  # noqa: E402
-
+from destimatch import config
+from destimatch import corpus as corpus_io
+from destimatch import query as query_lib
+from destimatch import retrieval
 
 def query_summary(corpus, prefs: dict[str, float], query: np.ndarray, limit: int = 8) -> list[dict]:
+    """查询词项摘要。"""
     order = np.argsort(-query)
     out = []
     for j in order:
@@ -45,14 +35,14 @@ def query_summary(corpus, prefs: dict[str, float], query: np.ndarray, limit: int
         )
     return out
 
-
 def log_record(record: dict) -> None:
+    """写查询日志。"""
     config.QUERY_LOG.parent.mkdir(parents=True, exist_ok=True)
     with config.QUERY_LOG.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
-
 def print_pretty(record: dict) -> None:
+    """打印结果。"""
     print("=" * 78)
     print(f"DestiMatch · 04 检索 · {record['model']}")
     print("=" * 78)
@@ -77,8 +67,8 @@ def print_pretty(record: dict) -> None:
     print(f"耗时 {record['elapsed_ms']:.1f} ms · 词表 {record['params']['n_terms']} 项 · "
           f"矩阵 {record['params']['n_cities']}×{record['params']['n_terms']}")
 
-
 def main() -> int:
+    """命令行入口。"""
     parser = argparse.ArgumentParser(description="DestiMatch 基线检索")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--city", help="城市名或 geonameid；会排除该城自身")
@@ -136,7 +126,7 @@ def main() -> int:
             hits, _ = retrieval.search_bm25(
                 corpus, prefs, args.k, exclude_indices, k1=args.k1, b=args.b
             )
-        # 理由按 TF-IDF 分项解释；二值/BM25 的命中仍展示 TF-IDF 共同词项。
+
         retrieval.attach_reasons(corpus, query, hits, args.reasons)
     except ValueError as error:
         print(f"查询失败：{error}", file=sys.stderr)
@@ -172,7 +162,6 @@ def main() -> int:
         if not args.no_log:
             print(f"\n日志已追加：{path}")
     return 0 if record["hits"] else 1
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

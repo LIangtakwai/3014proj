@@ -1,13 +1,3 @@
-"""L15 查询增强：自然语言/结构化 → 词项 → 校验 → 融合。
-
-模型的输出只被当作“候选词项”，Python 负责校验：
-- 词项必须在 03 的词表里；
-- 权重截断到 1/2/3 三档；
-- 最多 8 个，去重；
-- JSON 解析失败要显式记录，并退回规则增强。
-
-没有 API key 时使用 ``offline-rules``，记录里标 ``synthetic=true``。
-"""
 from __future__ import annotations
 
 import hashlib
@@ -33,7 +23,6 @@ SYSTEM_PROMPT = (
     "request, and do not explain. Return one JSON object and nothing else."
 )
 
-# 规则增强的短语表；键按长度从长到短匹配，避免 “bar” 命中 “barcelona”。
 _SYNONYMS: dict[str, tuple[str, ...]] = {
     "old town": ("historic=citywalls", "historic=city_gate", "historic=monument"),
     "theme park": ("tourism=theme_park",),
@@ -172,11 +161,10 @@ _SIBLINGS = {
     "sport=surfing": ("natural=beach",),
 }
 
-
 def _sha256(payload: dict) -> str:
+    """计算 JSON 指纹。"""
     text = json.dumps(payload, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
 
 def cache_key(
     corpus: Corpus,
@@ -185,6 +173,7 @@ def cache_key(
     provider: str,
     model: str,
 ) -> str:
+    """生成增强缓存键。"""
     return _sha256(
         {
             "prompt": PROMPT_VERSION,
@@ -197,13 +186,13 @@ def cache_key(
         }
     )
 
-
 def build_messages(
     corpus: Corpus,
     query: str,
     mode: str,
     original_prefs: dict[str, float] | None = None,
 ) -> list[dict]:
+    """构造增强提示词。"""
     original = ""
     if original_prefs:
         original = "\n".join(f"- {term} (weight {weight:g})" for term, weight in sorted(original_prefs.items()))
@@ -242,8 +231,8 @@ Rules:
         {"role": "user", "content": user},
     ]
 
-
 def _coerce_weight(value) -> int:
+    """把权重截断到 1–3。"""
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if value <= 1:
             return 1
@@ -263,8 +252,8 @@ def _coerce_weight(value) -> int:
         return 2
     return _coerce_weight(number)
 
-
 def _resolve_term(term: str, corpus: Corpus) -> str | None:
+    """校验并补全词项。"""
     term = re.sub(r"\s*=\s*", "=", term.strip().lower())
     term = re.sub(r"\s+", "_", term)
     if term in corpus.term_index:
@@ -274,9 +263,8 @@ def _resolve_term(term: str, corpus: Corpus) -> str | None:
     matches = sorted(t for t in corpus.vocab if t.split("=", 1)[1] == term)
     return matches[0] if len(matches) == 1 else None
 
-
 def parse_enhancement(text: str, corpus: Corpus) -> dict:
-    """解析模型输出；任何不合规的词项都被丢弃并计数。"""
+    """解析并校验模型输出。"""
     raw = text
     cleaned = text.strip()
     if cleaned.startswith("```"):
@@ -321,7 +309,6 @@ def parse_enhancement(text: str, corpus: Corpus) -> dict:
     else:
         invalid_json = True
 
-    # JSON 失败时用正则兜底，仍然逐项校验。
     if not terms:
         for match in re.finditer(r"([a-z_]+=[a-z0-9_]+)\s*(?:[:=]\s*([0-9.]+))?", text.lower()):
             term = _resolve_term(match.group(1), corpus)
@@ -340,30 +327,26 @@ def parse_enhancement(text: str, corpus: Corpus) -> dict:
         "raw": raw,
     }
 
-
 def offline_enhance(
     query: str,
     corpus: Corpus,
     original_prefs: dict[str, float] | None = None,
 ) -> dict:
-    """确定性的规则增强；没有 key 或模型输出不可用时使用。"""
+    """规则增强。"""
     text = query.lower()
     found: Counter = Counter()
 
-    # 先抽显式 key=value
     for match in re.finditer(r"([a-z_]+=[a-z0-9_]+)", text):
         term = _resolve_term(match.group(1), corpus)
         if term:
             found[term] = max(found[term], 3)
 
-    # 再按短语匹配；长短语优先，避免子串误命中。
     for phrase in sorted(_SYNONYMS, key=len, reverse=True):
         if re.search(r"(?<![a-z])" + re.escape(phrase) + r"s?(?![a-z])", text):
             for term in _SYNONYMS[phrase]:
                 if term in corpus.term_index:
                     found[term] = max(found[term], 2)
 
-    # 结构化查询：补同族词项
     if original_prefs:
         for term in original_prefs:
             for sibling in _SIBLINGS.get(term, ()):
@@ -378,9 +361,8 @@ def offline_enhance(
         "raw": "",
         "provider": "offline-rules",
         "synthetic": True,
-        "note": "规则增强；不是模型输出。设置 DESTIMATCH_LLM_KEY 后可换成 api。",
+        "note": "规则增强；不是模型输出。提供 API key 后可换成 api。",
     }
-
 
 def run_enhancement(
     corpus: Corpus,
@@ -392,11 +374,13 @@ def run_enhancement(
     alpha: float = 0.5,
     use_cache: bool = True,
     config_path: Path | str = config.LLM_CONFIG,
+    api_key_value: str | None = None,
+    allow_fallback: bool = True,
 ) -> dict:
-    """执行增强并返回可写入日志的完整记录。"""
+    """执行增强与融合。"""
     if not 0.0 <= alpha <= 2.0:
         raise ValueError("alpha 必须在 0–2")
-    key = api_key()
+    key = api_key_value.strip() if api_key_value is not None else api_key()
     chosen = provider
     if provider == "auto":
         chosen = "api" if key else "offline-rules"
@@ -404,8 +388,7 @@ def run_enhancement(
         chosen = "api"
     if chosen == "api" and not key:
         raise ValueError(
-            "没有检测到 API key；先 export DESTIMATCH_LLM_KEY=...，"
-            "或用 --provider offline 运行规则增强"
+            "没有提供 API key；请在界面输入，或用 --provider offline 运行规则增强"
         )
 
     llm_config = LLMConfig.from_file(config_path)
@@ -434,6 +417,8 @@ def run_enhancement(
                 if not parsed["terms"]:
                     raise ValueError("模型没有返回词表内词项")
             except (LLMError, ValueError, KeyError) as error:
+                if not allow_fallback:
+                    raise ValueError(f"模型调用失败：{error}") from None
                 fallback = f"{type(error).__name__}: {error}"
                 parsed = offline_enhance(query, corpus, original_prefs)
                 chosen = "offline-rules(fallback)"
@@ -460,7 +445,6 @@ def run_enhancement(
     for term, weight in expanded.items():
         fused_terms[term] = max(fused_terms.get(term, 0.0), float(weight))
 
-    # 融合在向量层完成：q = normalize(q_orig + alpha * q_exp)，再做余弦。
     if original_prefs:
         q_orig = tfidf_vector(original_prefs, corpus)
     else:

@@ -1,24 +1,20 @@
-"""评测指标与配对重采样。
-
-不依赖 scipy：百分位区间和 Holm 校正都用标准库/numpy 实现。
-"""
 from __future__ import annotations
 
 from typing import Iterable, Sequence
 
 import numpy as np
 
-
 def mean(values: Iterable[float]) -> float:
+    """求均值。"""
     values = list(values)
     return float(np.mean(values)) if values else 0.0
 
-
 def mrr(rank: int | None) -> float:
+    """计算 MRR。"""
     return 0.0 if not rank else 1.0 / rank
 
-
 def ndcg_at_k(relevances: Sequence[float], k: int = 10) -> float:
+    """计算 nDCG@k。"""
     gains = np.asarray(list(relevances)[:k], dtype=float)
     if gains.size == 0:
         return 0.0
@@ -28,17 +24,16 @@ def ndcg_at_k(relevances: Sequence[float], k: int = 10) -> float:
     idcg = float((ideal * discounts[: ideal.size]).sum())
     return dcg / idcg if idcg > 0 else 0.0
 
-
 def precision_at_k(relevant: Sequence[bool], k: int = 10) -> float:
+    """计算 P@k。"""
     flags = list(relevant)[:k]
     return sum(1 for flag in flags if flag) / k if k else 0.0
 
-
 def recall_at_k(relevant: Sequence[bool], total_relevant: int, k: int = 10) -> float:
+    """计算 R@k。"""
     if total_relevant <= 0:
         return 0.0
     return sum(1 for flag in list(relevant)[:k] if flag) / total_relevant
-
 
 def paired_bootstrap(
     a: Sequence[float],
@@ -47,7 +42,7 @@ def paired_bootstrap(
     samples: int = 1000,
     seed: int = 3014,
 ) -> dict:
-    """同一批查询上 a-b 的均值差、95% 百分位区间与双侧 p 值。"""
+    """配对 bootstrap 区间。"""
     x = np.asarray(a, dtype=float)
     y = np.asarray(b, dtype=float)
     if x.shape != y.shape:
@@ -73,9 +68,8 @@ def paired_bootstrap(
         "significant_0.05": bool(p_value < 0.05),
     }
 
-
 def holm(p_values: dict[str, float]) -> dict[str, dict]:
-    """Holm-Bonferroni：返回每个比较的原始 p、校正 p 与是否显著。"""
+    """Holm 多重比较校正。"""
     items = sorted(p_values.items(), key=lambda kv: kv[1])
     m = len(items)
     adjusted: dict[str, dict] = {}

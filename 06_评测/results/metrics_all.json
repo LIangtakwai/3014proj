@@ -1,12 +1,12 @@
 {
  "meta": {
-  "generated_at": "2026-11-26 15:37:33",
+  "generated_at": "2026-11-26 16:39:19",
   "split": "all",
   "suite": "multihop",
   "seed": 3014,
   "k": 10,
   "samples": 1000,
-  "elapsed_s": 1.092,
+  "elapsed_s": 1.134,
   "corpus": {
    "n_cities": 996,
    "n_terms": 277,

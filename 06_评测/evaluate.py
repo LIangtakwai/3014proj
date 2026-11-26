@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""06 评测：三组查询、指标、显著性、失败归因与复现检查。
-
-用法：
-    python3 06_评测/evaluate.py --split test
-    python3 06_评测/evaluate.py --suite loo --split test --limit 50
-    python3 06_评测/evaluate.py --suite multihop --split all
-    python3 06_评测/evaluate.py --split test --reproduce
-    python3 06_评测/evaluate.py --verify
-
-默认在验证集上调 BM25 的 (k1,b) 与增强融合系数 alpha，再只在测试集上报指标。
-"""
 from __future__ import annotations
 
 import argparse
@@ -22,15 +11,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from destimatch import config  # noqa: E402
-from destimatch import corpus as corpus_io  # noqa: E402
-from destimatch import evaluate as eval_lib  # noqa: E402
-from destimatch import metrics as metric_lib  # noqa: E402
+from destimatch import config
+from destimatch import corpus as corpus_io
+from destimatch import evaluate as eval_lib
 
 SUITE_NAMES = {"loo": "留一标签", "profiles": "人工 profile", "multihop": "多跳"}
 
-
 def select(queries: list[dict], suite: str, split: str, limit: int) -> list[dict]:
+    """筛选查询。"""
     if suite != "all":
         queries = [q for q in queries if q["suite"] == suite]
     if split != "all":
@@ -39,15 +27,15 @@ def select(queries: list[dict], suite: str, split: str, limit: int) -> list[dict
         queries = queries[:limit]
     return queries
 
-
 def md_table(headers: list[str], rows: list[list]) -> str:
+    """生成 Markdown 表格。"""
     lines = ["| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"]
     for row in rows:
         lines.append("| " + " | ".join(str(cell) for cell in row) + " |")
     return "\n".join(lines)
 
-
 def write_report(path: Path, payload: dict) -> None:
+    """写报告。"""
     meta = payload["meta"]
     agg = payload["metrics"]
     lines = [
@@ -203,16 +191,16 @@ def write_report(path: Path, payload: dict) -> None:
     ]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-
 def summarize(agg: dict) -> None:
+    """打印摘要。"""
     for suite, systems in agg.items():
         print(f"\n[{SUITE_NAMES.get(suite, suite)}] {suite}")
         for system, values in systems.items():
             main = {k: v for k, v in values.items() if k != "n"}
             print(f"  {system:18} n={values['n']:<4} " + "  ".join(f"{k}={v}" for k, v in main.items()))
 
-
 def run_once(args, corpus, queries):
+    """跑一轮评测。"""
     started = time.perf_counter()
     runner = eval_lib.Runner(corpus, seed=args.seed, k=args.k)
     tuned_bm25 = eval_lib.tune_bm25(runner, [q for q in queries if q["suite"] == "loo" and q["split"] == "validation"])
@@ -244,8 +232,8 @@ def run_once(args, corpus, queries):
         },
     }
 
-
 def main() -> int:
+    """命令行入口。"""
     parser = argparse.ArgumentParser(description="DestiMatch 06 评测")
     parser.add_argument("--suite", choices=("all", "loo", "profiles", "multihop"), default="all")
     parser.add_argument("--split", choices=("test", "validation", "all"), default="test")
@@ -363,7 +351,6 @@ def main() -> int:
         for path in (metrics_path, per_query_path, failures_path, report_path, manifest_path):
             print(f"  - {path}")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

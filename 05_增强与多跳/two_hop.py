@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""05b 两跳：候选池 → 条件窄化 / 放宽 / 条件拼接对照 / 链式漂移。
-
-用法：
-    python3 05_增强与多跳/two_hop.py --prefs "tourism=museum:3,natural=beach:2" \
-        --condition country=IT --condition natural=beach>=5 --mode all
-
-    python3 05_增强与多跳/two_hop.py --city "Venice" \
-        --condition country=IT --condition historic=castle>=3 --mode narrow
-
-    python3 05_增强与多跳/two_hop.py --query "Italian city with beaches and castles" \
-        --condition country=IT --condition natural=beach>=5 --mode relax
-"""
 from __future__ import annotations
 
 import argparse
@@ -23,14 +11,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from destimatch import config  # noqa: E402
-from destimatch import corpus as corpus_io  # noqa: E402
-from destimatch import enhance as enhance_lib  # noqa: E402
-from destimatch import hop as hop_lib  # noqa: E402
-from destimatch import query as query_lib  # noqa: E402
-
+from destimatch import config
+from destimatch import corpus as corpus_io
+from destimatch import enhance as enhance_lib
+from destimatch import hop as hop_lib
+from destimatch import query as query_lib
 
 def print_hits(title: str, hits: list[dict], show_condition: bool = False) -> None:
+    """打印命中。"""
     print(f"\n{title}")
     print(f"  {'#':>2}  {'城市':<24} {'国家':>4} {'分数':>8}  {'首跳':>4}  {'条件':>4}")
     print("  " + "-" * 64)
@@ -40,8 +28,8 @@ def print_hits(title: str, hits: list[dict], show_condition: bool = False) -> No
         print(f"  {hit['rank']:>2}  {hit['name']:<24} {hit['country']:>4} "
               f"{hit['score']:>8.4f}  {first!s:>4}  {mark:>4}")
 
-
 def main() -> int:
+    """命令行入口。"""
     parser = argparse.ArgumentParser(description="DestiMatch L18 两跳")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--prefs", help="结构化词项")
@@ -172,7 +160,6 @@ def main() -> int:
 
     print(f"\n耗时 {elapsed_ms:.1f} ms · 日志 {config.ENHANCE_LOG}")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

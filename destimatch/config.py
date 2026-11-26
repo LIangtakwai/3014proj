@@ -1,7 +1,3 @@
-"""路径与数据契约的单一来源。
-
-所有脚本按自身位置定位项目根目录，因此在哪个目录运行都一样。
-"""
 from __future__ import annotations
 
 from pathlib import Path
@@ -32,15 +28,12 @@ LLM_CONFIG = STAGE05 / "llm_config.json"
 
 EVAL_DIR = STAGE06 / "results"
 
-# 抓取时保留的八类标签；与 02_抓取POI/fetch_pois.py 的 KEEP 保持一致。
 KEYS = ("tourism", "historic", "amenity", "natural", "leisure", "shop", "sport", "aerialway")
 
-# 02 的 Overpass 查询已经按值收窄过；早期数据里仍混有银行、停车场、
-# 超市等无关值，这里在表示层再收一次口，保证矩阵只描述“旅行设施”。
 VALUE_WHITELIST = {
-    "tourism": None,       # 全部 tourism 值都保留
-    "historic": None,      # 全部 historic 值都保留
-    "aerialway": None,     # 全部 aerialway 值都保留
+    "tourism": None,
+    "historic": None,
+    "aerialway": None,
     "leisure": frozenset(
         "park garden nature_reserve stadium marina water_park golf_course spa sauna".split()
     ),
@@ -57,11 +50,10 @@ VALUE_WHITELIST = {
     "sport": frozenset("skiing diving surfing golf climbing hiking cycling".split()),
 }
 
-# 生命周期/布尔值不是设施类型，留在词表里只会制造噪声。
 STATUS_VALUES = frozenset(
     "yes no abandoned construction disused proposed demolished closed temporary".split()
 )
 
-MIN_DF = 5          # 出现在少于 5 座城市的词项被丢掉
-TOP_K = 10          # 默认返回城市数
-POOL_K = 30         # 两跳第一跳候选池
+MIN_DF = 5
+TOP_K = 10
+POOL_K = 30

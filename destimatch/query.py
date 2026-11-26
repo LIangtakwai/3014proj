@@ -1,11 +1,3 @@
-"""查询解析与查询向量。
-
-查询有两种来源：
-- 一座城市：直接取该城的计数向量；
-- 一组偏好：``tourism=museum:3, natural=beach:2``。
-
-两者都走与文档矩阵完全相同的 TF-IDF 公式和同一份 idf，再做 L2 归一化。
-"""
 from __future__ import annotations
 
 import difflib
@@ -20,9 +12,8 @@ from .corpus import Corpus
 
 _WEIGHT = re.compile(r"^(?P<term>[^:]+?)\s*:\s*(?P<weight>[0-9]*\.?[0-9]+)$")
 
-
 def _resolve_shorthand(token: str, vocab: Iterable[str]) -> str:
-    """把 ``museum`` 这样的值补成唯一词项 ``tourism=museum``。"""
+    """把值补成唯一词项。"""
     token = token.strip().lower()
     if "=" in token:
         return token
@@ -33,12 +24,8 @@ def _resolve_shorthand(token: str, vocab: Iterable[str]) -> str:
         raise ValueError(f"“{token}”对应多个词项：{', '.join(matches[:8])}；请写 key=value")
     raise ValueError(f"“{token}”不在词表中")
 
-
 def parse_prefs(text: str, corpus: Corpus) -> dict[str, float]:
-    """解析偏好串；也接受 JSON 对象。
-
-    词项必须在词表内，权重截断到 (0, 100]；重复词项取较大权重。
-    """
+    """解析偏好串。"""
     text = text.strip()
     if not text:
         raise ValueError("偏好为空")
@@ -87,9 +74,8 @@ def parse_prefs(text: str, corpus: Corpus) -> dict[str, float]:
         raise ValueError("偏好里没有有效词项")
     return prefs
 
-
 def tfidf_vector(prefs: Mapping[str, float], corpus: Corpus) -> np.ndarray:
-    """把 ``term -> 数量/权重`` 变成与文档同公式的归一化查询向量。"""
+    """构造 TF-IDF 查询向量。"""
     query = np.zeros(corpus.n_terms, dtype=np.float32)
     for term, weight in prefs.items():
         j = corpus.term_index.get(term)
@@ -102,9 +88,8 @@ def tfidf_vector(prefs: Mapping[str, float], corpus: Corpus) -> np.ndarray:
         raise ValueError("查询向量为零；检查词项与权重")
     return query / norm
 
-
 def city_vector(corpus: Corpus, city_index: int) -> np.ndarray:
-    """某座城市的查询向量：取它自己的计数，再套同一套 TF-IDF。"""
+    """构造城市查询向量。"""
     row = corpus.counts[city_index]
     tf = np.zeros_like(row)
     positive = row > 0
@@ -117,8 +102,8 @@ def city_vector(corpus: Corpus, city_index: int) -> np.ndarray:
         )
     return query / norm
 
-
 def binary_vector(prefs: Mapping[str, float], corpus: Corpus) -> np.ndarray:
+    """构造二值查询向量。"""
     query = np.zeros(corpus.n_terms, dtype=np.float32)
     for term in prefs:
         j = corpus.term_index.get(term)
@@ -128,9 +113,8 @@ def binary_vector(prefs: Mapping[str, float], corpus: Corpus) -> np.ndarray:
         raise ValueError("二值查询为空")
     return query / float(np.linalg.norm(query))
 
-
 def prefs_from_city(corpus: Corpus, city_index: int, exclude: Iterable[str] = ()) -> dict[str, float]:
-    """把一座城的非零词项变成偏好字典；可用于留一标签评测。"""
+    """把城市词项转成偏好。"""
     excluded = set(exclude)
     return {
         corpus.vocab[j]: float(corpus.counts[city_index, j])

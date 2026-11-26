@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""03 表示与矩阵：词项规范化 → df/idf → TF-IDF / TF-DF 矩阵。
-
-用法：
-    python3 03_表示与矩阵/build_matrix.py
-    python3 03_表示与矩阵/build_matrix.py --min-df 5 --show-terms 30
-    python3 03_表示与矩阵/build_matrix.py --verify
-"""
 from __future__ import annotations
 
 import argparse
@@ -16,11 +9,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from destimatch import config  # noqa: E402
-from destimatch import corpus as corpus_io  # noqa: E402
-
+from destimatch import config
+from destimatch import corpus as corpus_io
 
 def print_report(corpus) -> None:
+    """打印构建报告。"""
     meta = corpus.meta
     print("=" * 72)
     print("DestiMatch · 03 表示与矩阵")
@@ -61,8 +54,8 @@ def print_report(corpus) -> None:
     for name in ("tfidf", "tfdf", "counts", "vocab", "cities", "meta"):
         print(f"  - {getattr(config, {'tfidf': 'MATRIX_TFIDF', 'tfdf': 'MATRIX_TFDF', 'counts': 'COUNTS_NPZ', 'vocab': 'VOCAB_JSON', 'cities': 'CITIES_CSV', 'meta': 'META_JSON'}[name])}")
 
-
 def verify() -> int:
+    """校验矩阵指纹。"""
     corpus = corpus_io.load()
     expected = corpus.meta.get("matrix_tfidf_sha256")
     actual = corpus_io.matrix_manifest(corpus)["tfidf_sha256"]
@@ -73,8 +66,8 @@ def verify() -> int:
     print(f"城市 {corpus.n_cities} / 词项 {corpus.n_terms}")
     return 0 if ok else 1
 
-
 def main() -> int:
+    """命令行入口。"""
     parser = argparse.ArgumentParser(description="构建 DestiMatch 的 TF-IDF / TF-DF 矩阵")
     parser.add_argument("--min-df", type=int, default=config.MIN_DF, help="词项最少出现在多少座城市")
     parser.add_argument("--show-terms", type=int, default=15, help="展示多少个高频词项")
@@ -96,7 +89,6 @@ def main() -> int:
         print_report(corpus)
         print(f"\n已写入 {paths['meta'].parent}/（{len(paths)} 个文件）")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

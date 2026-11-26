@@ -1,15 +1,3 @@
-"""L18 两跳：先取候选池，再按可机检条件“窄化”或“放宽”。
-
-条件示例：
-    country=IT
-    natural=beach>=5
-    tourism=museum>10
-    population<=500000
-
-窄化：在 TF-IDF 前 30 名里过滤条件，保留前 10。
-放宽：过滤后不足 10 条时，用候选池邻居的高权重词项扩展查询再检索，回填后仍过条件。
-对照：把条件拼进查询直接检索；链式跳：用上一跳 top-1 的词项继续扩展，观察漂移。
-"""
 from __future__ import annotations
 
 import re
@@ -23,17 +11,16 @@ from .corpus import Corpus
 from .query import tfidf_vector
 from .retrieval import city_top_terms, jaccard, search_tfidf
 
-
 def _resolve_shorthand_term(token: str, corpus: Corpus) -> str | None:
+    """补全条件词项。"""
     token = token.strip().lower()
     if "=" in token:
         return token if token in corpus.term_index else None
     matches = sorted(t for t in corpus.vocab if t.split("=", 1)[1] == token)
     return matches[0] if len(matches) == 1 else None
 
-
 def parse_conditions(items: Iterable[str] | str | None, corpus: Corpus) -> list[dict]:
-    """把命令行条件解析成可机检的字典列表。"""
+    """解析条件。"""
     if not items:
         return []
     if isinstance(items, str):
@@ -81,8 +68,8 @@ def parse_conditions(items: Iterable[str] | str | None, corpus: Corpus) -> list[
             )
     return conditions
 
-
 def describe_conditions(conditions: list[dict]) -> str:
+    """描述条件。"""
     parts = []
     for condition in conditions:
         if condition["kind"] == "country":
@@ -93,8 +80,8 @@ def describe_conditions(conditions: list[dict]) -> str:
             parts.append(f"{condition['kind']}{condition['op']}{condition['value']}")
     return ", ".join(parts) if parts else "(none)"
 
-
 def matches(corpus: Corpus, index: int, conditions: list[dict]) -> bool:
+    """判断城市是否满足条件。"""
     for condition in conditions:
         kind = condition["kind"]
         if kind == "country":
@@ -118,21 +105,20 @@ def matches(corpus: Corpus, index: int, conditions: list[dict]) -> bool:
                 return False
     return True
 
-
 def _annotate(corpus: Corpus, hits: list[dict], conditions: list[dict]) -> list[dict]:
+    """标注条件命中。"""
     for hit in hits:
         hit["condition_match"] = matches(corpus, hit["index"], conditions)
     return hits
 
-
 def first_hop(
     corpus: Corpus, query: np.ndarray, k: int = config.POOL_K, exclude: Iterable[int] = ()
 ) -> list[dict]:
+    """取第一跳候选池。"""
     hits, _ = search_tfidf(corpus, query, k, exclude)
     for hit in hits:
         hit["first_hop_rank"] = hit["rank"]
     return hits
-
 
 def narrow(
     corpus: Corpus,
@@ -141,6 +127,7 @@ def narrow(
     pool: list[dict] | None = None,
     k: int = config.TOP_K,
 ) -> dict:
+    """条件窄化。"""
     pool = pool if pool is not None else first_hop(corpus, query)
     filtered = [hit for hit in pool if matches(corpus, hit["index"], conditions)]
     hits = [dict(hit) for hit in filtered[:k]]
@@ -155,7 +142,6 @@ def narrow(
         "shortfall": max(0, k - len(hits)),
     }
 
-
 def relax(
     corpus: Corpus,
     query: np.ndarray,
@@ -166,6 +152,7 @@ def relax(
     prefs: Mapping[str, float] | None = None,
     exclude: Iterable[int] = (),
 ) -> dict:
+    """放宽并回填。"""
     pool = pool if pool is not None else first_hop(corpus, query)
     filtered = [hit for hit in pool if matches(corpus, hit["index"], conditions)]
     if len(filtered) >= k:
@@ -229,11 +216,9 @@ def relax(
     note = "过滤不足，按邻居高权重词项扩展后回填" if expanded_terms else "过滤不足且无扩展词项"
     source = "relaxed"
     if not hits:
-        # 候选池里一条都不满足条件时，扩展词项也救不回来。
-        # 改为“条件优先”：先找满足条件的城市，再按原查询相似度重排。
+
         blocked = set(exclude)
-        # 全表扫描只有 996 行，比“先检索条件词项再取前 N”更可靠：
-        # 条件城市可能在海滩数量上不占优，根本进不了条件词项的前 200。
+
         candidate_indices = [
             i for i in range(corpus.n_cities)
             if i not in blocked and matches(corpus, i, conditions)
@@ -276,7 +261,6 @@ def relax(
         "source": source,
     }
 
-
 def baseline_conditions(
     corpus: Corpus,
     prefs: Mapping[str, float],
@@ -284,7 +268,7 @@ def baseline_conditions(
     k: int = config.TOP_K,
     exclude: Iterable[int] = (),
 ) -> dict:
-    """把条件直接拼成一个查询；不保证结果真的满足条件。"""
+    """条件拼接对照。"""
     augmented = dict(prefs)
     added = {}
     for condition in conditions:
@@ -305,7 +289,6 @@ def baseline_conditions(
         "shortfall": 0,
     }
 
-
 def chain(
     corpus: Corpus,
     prefs: Mapping[str, float],
@@ -314,7 +297,7 @@ def chain(
     gamma: float = 0.5,
     exclude: Iterable[int] = (),
 ) -> dict:
-    """链式跳：每一跳用上一跳 top-1 的高权重词项扩展，观察查询漂移。"""
+    """链式跳。"""
     current = dict(prefs)
     query = tfidf_vector(current, corpus)
     stages = []
@@ -348,7 +331,6 @@ def chain(
         "drift": round(1.0 - stages[-1]["jaccard_with_previous"], 4) if len(stages) > 1 else 0.0,
     }
 
-
 def run_hop(
     corpus: Corpus,
     prefs: Mapping[str, float],
@@ -357,6 +339,7 @@ def run_hop(
     k: int = config.TOP_K,
     exclude: Iterable[int] = (),
 ) -> dict:
+    """执行两跳。"""
     query = tfidf_vector(prefs, corpus)
     pool = first_hop(corpus, query, exclude=exclude)
     result = {

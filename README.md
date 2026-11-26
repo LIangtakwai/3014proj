@@ -24,7 +24,7 @@ tests/            不依赖真实数据的确定性检查
 | 04 基线检索 | ✅ 完成 | top-10、理由、二值/BM25 对照、查询日志 |
 | 05 增强与多跳 | ✅ 完成 | 查询增强（LLM/规则）、两跳窄化/放宽/链式 |
 | 06 评测 | ✅ 完成 | 指标、配对 bootstrap、Holm、失败归因、报告 |
-| 07 本地界面 | ✅ 完成 | 普通/多步检索页面，loopback + nonce + 内存缓存 |
+| 07 本地界面 | ✅ 完成 | 普通/多步检索页面；API Key 在页面密码框输入，loopback + nonce |
 
 缺抓取的 4 座：Moscow (RU)、Bimbo (CF)、Buenaventura (CO)、Lichinga (MZ)；矩阵只纳入 index.json 里存在的 996 座。
 
@@ -56,7 +56,7 @@ python3 05_增强与多跳/two_hop.py \
 
 # 07 本地 UI（改编自作业 serve_app.py，标题/字段/卡片改为 DestiMatch）
 python3 07_界面/serve_app.py --port 8765
-# 浏览器打开 http://127.0.0.1:8765/
+# 浏览器打开 http://127.0.0.1:8765/ ，在页面密码框输入 API Key 后才能查询
 
 # 06 评测：验证集调参，测试集报指标
 python3 06_评测/evaluate.py --split test
@@ -111,7 +111,7 @@ matrix_* + llm.py ──enhance.py / two_hop.py──> 融合查询 + 两跳结�
 
 ## 代码来源
 
-- 03/04/05/06 的矩阵、余弦、两跳、评测与报告为项目内实现，公式以 `DestiMatch-Proposal.docx` 与课件为准。
+- 03/04/05/06 的矩阵、余弦、两跳、评测与报告为项目内实现，公式以课程课件为准。
 - 05 的 LLM 客户端沿用 `LLM_IR_System_Assignment/assignment/llm_lab.py` 的 OpenAI 兼容请求形状、超时与安全错误处理；提示词、词表校验、融合、缓存和 synthetic 标记按 DestiMatch 重写。
 - 没有直接复用 L21 的 BM25/reader：项目主模型是 TF-IDF 余弦，proposal 明确要求与 BM25 区分；BM25 只作为 06 的对照与参数扫描。
 
@@ -126,16 +126,14 @@ matrix_* + llm.py ──enhance.py / two_hop.py──> 融合查询 + 两跳结�
 
 - OSM 覆盖偏欧洲/北美，部分城市只有 1–5 个保留词项；`natural=waterfall` 等旅行词项因 `df<5` 被截掉，属于覆盖度缺失。
 - 数量不等于质量：`historic=bomb_crater`、`historic=naval` 等高频噪声会制造相似性，报告里单列为失败类型。
-- 规则增强不是模型输出：05/06 里都标 `synthetic=true`；接上 `DESTIMATCH_LLM_KEY` 后 05 CLI 才走真实模型。
+- 规则增强不是模型输出：05/06 CLI 里都标 `synthetic=true`；07 UI 不走向规则回退，必须在页面输入 key，模型失败会直接报错。
 - 多跳条件很严时，满足条件的城市可能不足 10 条，`shortfall` 就是这一缺口的均值；报告不把缺口藏起来。
 
 ## 环境
 
-Python 3.12 + numpy；不依赖 scipy。代码只使用标准库和 numpy。模型调用是 OpenAI 兼容的 HTTPS Chat Completions，密钥只从环境变量读取：
+Python 3.12 + numpy；不依赖 scipy。代码只使用标准库和 numpy。模型调用是 OpenAI 兼容的 HTTPS Chat Completions。
 
-```bash
-export DESTIMATCH_LLM_KEY=...
-# 或 DEEPSEEK_API_KEY=...
-```
+- **07 UI**：API Key 在页面密码框输入，不写进代码、配置、日志、缓存、localStorage 或 URL；服务端不回显。
+- **05/06 CLI**：可用 `DESTIMATCH_LLM_KEY` / `DEEPSEEK_API_KEY`，也可以 `--provider offline`；代码里没有默认 key。
 
-`05_增强与多跳/llm_config.json` 只放 endpoint、模型名和生成参数，不放密钥。
+`05_增强与多跳/llm_config.json` 只放 endpoint、模型名和生成参数，不放密钥；仓库中没有硬编码的 API Key。

@@ -1,21 +1,9 @@
 #!/usr/bin/env python3
-"""DestiMatch 本地 UI：复用 L21 ``serve_app.py`` 的 loopback + nonce + POST 骨架。
-
-只把页面与接口改成城市检索：
-- 普通模式：城市名 / 词项偏好 / 自然语言 → 04 的 TF-IDF top-10；
-- 多步模式：查询增强 + 两跳（窄化/放宽）→ 满足条件的城市。
-
-启动：
-    python3 07_界面/serve_app.py --port 8765
-
-浏览器只拿到本地 session token，不接触 API key；key 只在 Python 进程里读环境变量。
-"""
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import os
 import secrets
 import sys
 import threading
@@ -27,13 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from destimatch import config  # noqa: E402
-from destimatch import corpus as corpus_io  # noqa: E402
-from destimatch import enhance as enhance_lib  # noqa: E402
-from destimatch import hop as hop_lib  # noqa: E402
-from destimatch import query as query_lib  # noqa: E402
-from destimatch import retrieval  # noqa: E402
-from destimatch.llm import LLMConfig, api_key  # noqa: E402
+from destimatch import config
+from destimatch import corpus as corpus_io
+from destimatch import enhance as enhance_lib
+from destimatch import hop as hop_lib
+from destimatch import query as query_lib
+from destimatch import retrieval
 
 PROMPT_VERSION = enhance_lib.PROMPT_VERSION
 CACHE_TTL = 300.0
@@ -58,6 +45,9 @@ button:disabled{opacity:.55;cursor:wait}
 .row label{font-size:13px;color:#546677}
 #extra{display:none;grid-column:1/-1;border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
 #extra .fields{display:grid;grid-template-columns:130px 1fr;gap:10px}
+.keyrow{grid-column:1/-1;display:flex;gap:12px;align-items:center;margin-top:2px}
+.keyrow input{flex:1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em}
+.keyhint{font-size:12px;color:#6b7e8c;white-space:nowrap}
 #status{font-size:14px;color:#546677;min-height:22px;margin:8px 0 0}
 #status.err{color:#a22c2c}
 .answer{font-size:20px;line-height:1.45;margin:0}
@@ -90,6 +80,11 @@ small,.hint{color:#6b7e8c}
     <option value="ordinary">普通检索</option>
     <option value="multistep">多步检索</option>
   </select>
+  <div class="keyrow">
+    <input id="key" type="password" maxlength="200" autocomplete="new-password"
+           spellcheck="false" placeholder="API Key（隐藏，仅本次页面）" aria-label="API Key">
+    <span class="keyhint">必填 · 不写入磁盘/日志</span>
+  </div>
   <div id="extra">
     <div class="fields">
       <input id="country" maxlength="2" placeholder="国家，如 IT" aria-label="国家代码">
@@ -99,7 +94,7 @@ small,.hint{color:#6b7e8c}
   </div>
   <div class="row" style="grid-column:1/-1">
     <button id="go" type="submit">检索</button>
-    <span class="hint">本地页面 · key 只在 Python 进程 · 一次一个请求</span>
+    <span class="hint">本地页面 · key 仅本次请求 · 一次一个请求</span>
   </div>
 </form>
 <div class="chips" id="examples">
@@ -143,11 +138,20 @@ $('form').onsubmit = async e => {
   $('status').className = '';
   $('status').textContent = '正在检索…';
   try {
+    const apiKey = $('key').value.trim();
+    if (!apiKey) {
+      $('status').className = 'err';
+      $('status').textContent = '请先在页面输入 API Key（只保存在当前页面）';
+      $('key').focus();
+      $('go').disabled = false;
+      return;
+    }
     const body = {
       query: $('q').value,
       mode: $('mode').value,
       country: $('country').value,
-      condition: $('condition').value
+      condition: $('condition').value,
+      api_key: apiKey
     };
     const r = await fetch('/ask', {
       method: 'POST',
@@ -198,21 +202,22 @@ $('form').onsubmit = async e => {
 };
 </script></body></html>'''
 
-
 @dataclass
 class CacheEntry:
+    """缓存条目。"""
     value: dict
     created_s: float
 
-
 class MemoryCache:
-    """与作业 UI 相同的 TTL 内存缓存；只缓存成功检索。"""
+    """TTL 内存缓存。"""
 
     def __init__(self, ttl: float = CACHE_TTL):
+        """初始化。"""
         self.ttl = ttl
         self.entries: dict[str, CacheEntry] = {}
 
     def get(self, key: str, now: float) -> tuple[dict | None, str]:
+        """读缓存。"""
         entry = self.entries.get(key)
         if entry is None:
             return None, "MISS"
@@ -222,14 +227,17 @@ class MemoryCache:
         return entry.value, "HIT"
 
     def put(self, key: str, value: dict, now: float) -> None:
+        """写缓存。"""
         self.entries[key] = CacheEntry(value, now)
 
     def clear(self) -> None:
+        """清空缓存。"""
         self.entries.clear()
 
-
 class UIEngine:
+    """UI 检索引擎。"""
     def __init__(self, corpus, ttl: float = CACHE_TTL):
+        """初始化。"""
         self.corpus = corpus
         self.cache = MemoryCache(ttl)
         self.lock = threading.Lock()
@@ -237,6 +245,7 @@ class UIEngine:
         self.matrix_hash = corpus.meta.get("matrix_tfidf_sha256", "")
 
     def _key(self, payload: dict) -> str:
+        """生成缓存键。"""
         descriptor = {
             "query": payload["query"].strip(),
             "mode": payload["mode"],
@@ -244,16 +253,20 @@ class UIEngine:
             "condition": payload.get("condition", "").strip(),
             "matrix": self.matrix_hash,
             "prompt": PROMPT_VERSION,
-            "llm": bool(api_key()),
-            "model": LLMConfig.from_file(config.LLM_CONFIG).model if api_key() else "offline-rules",
         }
         return hashlib.sha256(
             json.dumps(descriptor, sort_keys=True, ensure_ascii=False).encode("utf-8")
         ).hexdigest()
 
-    def query(self, payload: dict) -> dict:
+    def query(self, payload: dict, api_key_text: str | None = None) -> dict:
+        """处理查询。"""
         if not isinstance(payload, dict):
             raise ValueError("请求必须是 JSON 对象")
+        key_text = (api_key_text or "").strip()
+        if not key_text:
+            raise ValueError("请先在页面输入 API Key")
+        if len(key_text) > 200:
+            raise ValueError("API Key 过长")
         query = payload.get("query")
         if not isinstance(query, str) or not 1 <= len(query.strip()) <= MAX_QUERY:
             raise ValueError(f"查询必须为 1–{MAX_QUERY} 个字符")
@@ -273,29 +286,46 @@ class UIEngine:
             "country": (country or "").strip().upper(),
             "condition": (condition or "").strip(),
         }
+        needs_llm = self._needs_llm(normalized["query"])
         with self.lock:
             start = time.perf_counter()
             key = self._key(normalized)
-            cached, cache_status = self.cache.get(key, start)
-            if cached is not None:
-                out = dict(cached, cache="HIT", latency_s=0.0)
-                self.history.append(out)
-                return out
+            cache_status = "BYPASS"
+            if not needs_llm:
+                cached, cache_status = self.cache.get(key, start)
+                if cached is not None:
+                    out = dict(cached, cache="HIT", latency_s=0.0)
+                    self.history.append(out)
+                    return out
 
             if mode == "ordinary":
-                out = self._ordinary(normalized)
+                out = self._ordinary(normalized, key_text)
             else:
-                out = self._multistep(normalized)
+                out = self._multistep(normalized, key_text)
             out["cache"] = cache_status
             out["latency_s"] = round(time.perf_counter() - start, 3)
-            out["key"] = key
-            if out["status"] in ("OK", "RULE_ENHANCED"):
+            if not needs_llm and out["status"] in ("OK", "RULE_ENHANCED"):
                 self.cache.put(key, dict(out), time.perf_counter())
             self.history.append(out)
             return out
 
-    # ---------- 普通模式 ----------
-    def _ordinary(self, payload: dict) -> dict:
+    def _needs_llm(self, query: str) -> bool:
+        """判断是否需要模型。"""
+        if self._exact_city(query) is not None:
+            return False
+        if any(ch in query for ch in "=:;,"):
+            query_lib.parse_prefs(query, self.corpus)
+            return False
+        if " " not in query.strip():
+            try:
+                query_lib.parse_prefs(query, self.corpus)
+                return False
+            except ValueError:
+                return True
+        return True
+
+    def _ordinary(self, payload: dict, api_key_text: str) -> dict:
+        """普通检索。"""
         corpus = self.corpus
         query = payload["query"]
         excluded: list[int] = []
@@ -311,7 +341,7 @@ class UIEngine:
         else:
             prefs = None
             if any(ch in query for ch in "=:;,"):
-                # 明确的 key=value 查询：拼错就直接报词表错误，不偷偷走增强。
+
                 prefs = query_lib.parse_prefs(query, corpus)
             elif " " not in query.strip():
                 try:
@@ -327,9 +357,11 @@ class UIEngine:
                     query=query,
                     original_prefs=None,
                     mode="natural",
-                    provider="auto",
+                    provider="llm",
                     alpha=0.5,
-                    use_cache=True,
+                    use_cache=False,
+                    api_key_value=api_key_text,
+                    allow_fallback=False,
                 )
                 prefs = enhancement["fused_terms"]
                 query_vector = enhancement["query_vector"]
@@ -376,8 +408,8 @@ class UIEngine:
             "synthetic": bool(enhancement and enhancement.get("synthetic")),
         }
 
-    # ---------- 多步模式 ----------
-    def _multistep(self, payload: dict) -> dict:
+    def _multistep(self, payload: dict, api_key_text: str) -> dict:
+        """多步检索。"""
         corpus = self.corpus
         query = payload["query"]
         conditions_text = []
@@ -412,9 +444,11 @@ class UIEngine:
                     query=query,
                     original_prefs=None,
                     mode="natural",
-                    provider="auto",
+                    provider="llm",
                     alpha=0.5,
-                    use_cache=True,
+                    use_cache=False,
+                    api_key_value=api_key_text,
+                    allow_fallback=False,
                 )
                 prefs = enhancement["fused_terms"]
                 base_vector = enhancement["query_vector"]
@@ -488,6 +522,7 @@ class UIEngine:
         }
 
     def _exact_city(self, query: str) -> int | None:
+        """精确匹配城市。"""
         q = query.strip()
         if q.lower().startswith("city:"):
             q = q[5:].strip()
@@ -501,16 +536,19 @@ class UIEngine:
             return None
         return max(matches, key=lambda i: self.corpus.populations[i])
 
-
 def start_server(engine: UIEngine, port: int = 8765):
+    """启动服务。"""
     nonce = secrets.token_hex(24)
     page = HTML.replace("NONCE", nonce)
 
     class Handler(BaseHTTPRequestHandler):
+        """HTTP 请求处理器。"""
         def log_message(self, *args):
+            """关闭访问日志。"""
             pass
 
         def send(self, status, data, kind="application/json"):
+            """发送响应。"""
             body = data.encode() if isinstance(data, str) else json.dumps(data, ensure_ascii=False).encode()
             self.send_response(status)
             self.send_header("Content-Type", kind + "; charset=utf-8")
@@ -520,11 +558,13 @@ def start_server(engine: UIEngine, port: int = 8765):
             self.wfile.write(body)
 
         def do_GET(self):
+            """处理 GET。"""
             if self.path != "/":
                 return self.send(404, {"error": "Unknown route"})
             self.send(200, page, "text/html")
 
         def do_POST(self):
+            """处理 POST。"""
             if self.path != "/ask":
                 return self.send(404, {"error": "Unknown route"})
             if self.headers.get("X-Session") != nonce:
@@ -536,10 +576,16 @@ def start_server(engine: UIEngine, port: int = 8765):
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
                     raise ValueError("Only a JSON object is accepted")
-                allowed = {"query", "mode", "country", "condition"}
+                allowed = {"query", "mode", "country", "condition", "api_key"}
                 if set(data) - allowed:
                     raise ValueError("Unknown field in request")
-                result = engine.query(data)
+                api_key = data.get("api_key")
+                if not isinstance(api_key, str) or not api_key.strip():
+                    raise ValueError("请先在页面输入 API Key")
+                if len(api_key) > 200:
+                    raise ValueError("API Key 过长")
+                payload = {k: v for k, v in data.items() if k != "api_key"}
+                result = engine.query(payload, api_key)
             except (ValueError, TypeError) as error:
                 return self.send(400, {"error": str(error)})
             except Exception:
@@ -553,8 +599,8 @@ def start_server(engine: UIEngine, port: int = 8765):
     print("Only loopback; the API key never reaches the browser.")
     return server
 
-
 def main() -> int:
+    """命令行入口。"""
     parser = argparse.ArgumentParser(description="DestiMatch 本地 UI")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--ttl", type=float, default=CACHE_TTL, help="内存缓存秒数")
@@ -574,7 +620,6 @@ def main() -> int:
         server.shutdown()
         server.server_close()
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

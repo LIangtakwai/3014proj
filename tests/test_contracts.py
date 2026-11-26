@@ -1,13 +1,9 @@
-"""不依赖真实数据的确定性检查。
-
-运行：
-    python3 -m unittest discover -s tests -v
-"""
 from __future__ import annotations
 
 import json
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
@@ -16,14 +12,14 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "07_界面"))
 
-from destimatch import hop, metrics, retrieval  # noqa: E402
-from destimatch.corpus import Corpus  # noqa: E402
-from destimatch.enhance import offline_enhance, parse_enhancement  # noqa: E402
-from destimatch.llm import ChatLLM, LLMConfig  # noqa: E402
-from serve_app import UIEngine  # noqa: E402
-from destimatch.query import parse_prefs, tfidf_vector  # noqa: E402
-from destimatch.terms import normalize_term  # noqa: E402
-
+from destimatch import enhance as enhance_lib
+from destimatch import hop, metrics, retrieval
+from destimatch.corpus import Corpus
+from destimatch.enhance import offline_enhance, parse_enhancement
+from destimatch.llm import ChatLLM, LLMConfig, LLMError
+from serve_app import UIEngine
+from destimatch.query import parse_prefs, tfidf_vector
+from destimatch.terms import normalize_term
 
 def tiny_corpus() -> Corpus:
     vocab = ["amenity=cafe", "natural=beach", "tourism=museum"]
@@ -60,7 +56,6 @@ def tiny_corpus() -> Corpus:
         meta={"matrix_tfidf_sha256": "test"},
     )
 
-
 class TermTests(unittest.TestCase):
     def test_normalize_multivalue(self):
         self.assertEqual(
@@ -79,7 +74,6 @@ class TermTests(unittest.TestCase):
     def test_non_ascii_dropped(self):
         self.assertEqual(normalize_term("tourism=市府广场"), [])
 
-
 class QueryTests(unittest.TestCase):
     def setUp(self):
         self.corpus = tiny_corpus()
@@ -95,7 +89,6 @@ class QueryTests(unittest.TestCase):
     def test_vector_is_normalized(self):
         vector = tfidf_vector({"tourism=museum": 3.0, "natural=beach": 2.0}, self.corpus)
         self.assertAlmostEqual(float(np.linalg.norm(vector)), 1.0, places=5)
-
 
 class RetrievalTests(unittest.TestCase):
     def setUp(self):
@@ -120,7 +113,6 @@ class RetrievalTests(unittest.TestCase):
         hits, scores = retrieval.search_binary(self.corpus, binary_query, k=3)
         self.assertTrue(all(0.0 <= score <= 1.0001 for score in scores))
 
-
 class EnhancementTests(unittest.TestCase):
     def setUp(self):
         self.corpus = tiny_corpus()
@@ -136,12 +128,47 @@ class EnhancementTests(unittest.TestCase):
         self.assertTrue(parsed["invalid_json"])
         self.assertEqual(parsed["terms"], {"tourism=museum": 2, "natural=beach": 2})
 
+    def test_explicit_key_never_echoed(self):
+        fake = {
+            "text": '{"terms": [{"term": "tourism=museum", "weight": 2}]}',
+            "finish_reason": "stop",
+            "usage": {},
+            "latency_s": 0.0,
+            "model": "test-model",
+            "backend": "api",
+            "messages": [],
+            "parameters": {},
+        }
+        with mock.patch.object(
+            enhance_lib.ChatLLM, "complete", return_value=fake
+        ):
+            record = enhance_lib.run_enhancement(
+                self.corpus,
+                query="museums",
+                provider="llm",
+                use_cache=False,
+                api_key_value="secret-key",
+                allow_fallback=False,
+            )
+        self.assertEqual(record["provider"], "api")
+        self.assertNotIn("secret-key", json.dumps(record, default=str))
+
+    def test_no_fallback_without_key(self):
+        with self.assertRaises(ValueError):
+            enhance_lib.run_enhancement(
+                self.corpus,
+                query="museums",
+                provider="llm",
+                use_cache=False,
+                api_key_value="",
+                allow_fallback=False,
+            )
+
     def test_offline_maps_keywords(self):
         result = offline_enhance("a beach with a museum", self.corpus)
         self.assertIn("natural=beach", result["terms"])
         self.assertIn("tourism=museum", result["terms"])
         self.assertTrue(result["synthetic"])
-
 
 class HopTests(unittest.TestCase):
     def setUp(self):
@@ -157,7 +184,6 @@ class HopTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             hop.parse_conditions(["beach"], self.corpus)
 
-
 class LLMTests(unittest.TestCase):
     def test_payload_never_contains_key(self):
         config = LLMConfig(base_url="https://api.example.com", model="test-model", temperature=0)
@@ -171,24 +197,54 @@ class LLMTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ChatLLM(LLMConfig(base_url="http://api.example.com", model="m"), "k")
 
-
 class UITests(unittest.TestCase):
     def setUp(self):
         self.engine = UIEngine(tiny_corpus())
 
     def test_ordinary_city_excludes_self(self):
         result = self.engine.query(
-            {"query": "Alpha", "mode": "ordinary", "country": "", "condition": ""}
+            {"query": "Alpha", "mode": "ordinary", "country": "", "condition": ""},
+            "test-key",
         )
         self.assertEqual(result["mode"], "ordinary")
         self.assertTrue(result["sources"])
         self.assertNotEqual(result["sources"][0]["name"], "Alpha")
         self.assertEqual(result["cache"], "MISS")
 
+    def test_key_is_required(self):
+        with self.assertRaises(ValueError):
+            self.engine.query(
+                {"query": "Alpha", "mode": "ordinary", "country": "", "condition": ""},
+                "",
+            )
+
+    def test_natural_language_uses_key_without_leaking(self):
+        fake = {
+            "text": '{"terms": [{"term": "tourism=museum", "weight": 2}]}',
+            "finish_reason": "stop",
+            "usage": {},
+            "latency_s": 0.0,
+            "model": "test-model",
+            "backend": "api",
+            "messages": [],
+            "parameters": {},
+        }
+        with mock.patch.object(enhance_lib.ChatLLM, "complete", return_value=fake) as complete:
+            result = self.engine.query(
+                {"query": "museums", "mode": "ordinary", "country": "", "condition": ""},
+                "secret-key",
+            )
+        self.assertEqual(result["status"], "OK")
+        self.assertEqual(result["provider"], "api")
+        self.assertEqual(result["cache"], "BYPASS")
+        self.assertNotIn("secret-key", json.dumps(result))
+        self.assertTrue(complete.called)
+
     def test_multistep_requires_condition(self):
         with self.assertRaises(ValueError):
             self.engine.query(
-                {"query": "Alpha", "mode": "multistep", "country": "", "condition": ""}
+                {"query": "Alpha", "mode": "multistep", "country": "", "condition": ""},
+                "test-key",
             )
 
     def test_multistep_returns_condition_city(self):
@@ -198,12 +254,13 @@ class UITests(unittest.TestCase):
                 "mode": "multistep",
                 "country": "IT",
                 "condition": "natural=beach>=1",
-            }
+            },
+            "test-key",
         )
         self.assertEqual(result["mode"], "multistep")
         self.assertTrue(result["sources"])
         self.assertTrue(all(hit["condition_match"] for hit in result["sources"]))
-
+        self.assertNotIn("test-key", json.dumps(result))
 
 class MetricTests(unittest.TestCase):
     def test_ndcg(self):
@@ -218,7 +275,6 @@ class MetricTests(unittest.TestCase):
     def test_holm(self):
         adjusted = metrics.holm({"a": 0.01, "b": 0.04})
         self.assertTrue(adjusted["a"]["significant_0.05"])
-
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,7 +16,7 @@ python3 05_增强与多跳/enhance.py --query "..." --provider offline
 python3 05_增强与多跳/enhance.py --clear-cache
 ```
 
-### 有 key / 无 key
+### 有 key / 无 key（CLI）
 
 ```bash
 export DESTIMATCH_LLM_KEY=...     # 或 DEEPSEEK_API_KEY
@@ -27,6 +27,8 @@ export DESTIMATCH_LLM_KEY=...     # 或 DEEPSEEK_API_KEY
 - `--provider llm` 在没有 key 时直接报错，不静默回退。
 
 密钥只从环境变量读，不写进仓库；`llm_config.json` 只放 endpoint、模型名、token 参数和 `extra_body`。
+
+**07 UI 不走这一节**：页面必须输入 key，自然语言查询失败会直接报错，不会回退到 `offline-rules`；key 不写盘、不回显。
 
 ### 提示词与校验
 

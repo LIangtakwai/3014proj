@@ -1,14 +1,8 @@
-"""读取 01/02 的产物，构建并加载 03 的词表与矩阵。
-
-只依赖 numpy 与标准库；不读 179 MB 的原始 POI 文件，index.json 里的
-``terms`` 已经是每座城市的一行计数。
-"""
 from __future__ import annotations
 
 import csv
 import hashlib
 import json
-import math
 import time
 from collections import Counter
 from dataclasses import dataclass, field
@@ -20,14 +14,9 @@ import numpy as np
 from . import config
 from .terms import normalize_counts
 
-
 @dataclass
 class Corpus:
-    """内存中的检索语料。
-
-    ``counts[i, j]`` 是城市 i 中词项 j 的 POI 数；``tfidf`` / ``tfdf`` 是
-    两种归一化后的矩阵，行向量 L2 范数为 1（全零行除外）。
-    """
+    """内存语料。"""
 
     city_ids: list[str]
     names: list[str]
@@ -46,6 +35,7 @@ class Corpus:
     meta: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
+        """初始化派生字段。"""
         self.term_index = {term: i for i, term in enumerate(self.vocab)}
         self.name_index: dict[str, list[int]] = {}
         for i, name in enumerate(self.names):
@@ -53,15 +43,16 @@ class Corpus:
 
     @property
     def n_cities(self) -> int:
+        """城市数。"""
         return len(self.city_ids)
 
     @property
     def n_terms(self) -> int:
+        """词项数。"""
         return len(self.vocab)
 
-
 def load_city_meta() -> tuple[list[dict], dict[str, dict]]:
-    """按 CSV 顺序返回城市元数据（冻结的 1000 座）。"""
+    """读城市清单。"""
     rows = []
     with config.CITY_CSV.open(encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
@@ -73,23 +64,22 @@ def load_city_meta() -> tuple[list[dict], dict[str, dict]]:
             rows.append(row)
     return rows, {row["geonameid"]: row for row in rows}
 
-
 def load_index() -> dict:
+    """读 index.json。"""
     return json.loads(config.INDEX_JSON.read_text(encoding="utf-8"))
 
-
 def _l2_normalize(matrix: np.ndarray) -> np.ndarray:
+    """行归一化。"""
     norms = np.linalg.norm(matrix, axis=1, keepdims=True)
     norms[norms == 0] = 1.0
     return (matrix / norms).astype(np.float32)
 
-
 def _matrix_hash(matrix: np.ndarray) -> str:
+    """矩阵指纹。"""
     return hashlib.sha256(np.ascontiguousarray(matrix, dtype=np.float32).tobytes()).hexdigest()
 
-
 def build(min_df: int = config.MIN_DF) -> Corpus:
-    """从 index.json 构建词表、计数矩阵、TF-IDF 与 TF-DF。"""
+    """构建矩阵。"""
     started = time.perf_counter()
     meta_rows, meta_by_id = load_city_meta()
     index = load_index()
@@ -142,7 +132,7 @@ def build(min_df: int = config.MIN_DF) -> Corpus:
             counts[i, term_index[term]] = float(terms[term])
 
     df = np.array([df_counter[t] for t in vocab], dtype=np.int64)
-    # 平滑 IDF：df=N 时仍为正数；与 log(N/df) 单调一致。
+
     idf = (np.log((n + 1.0) / (df + 1.0)) + 1.0).astype(np.float32)
 
     log_tf = np.zeros_like(counts)
@@ -150,7 +140,7 @@ def build(min_df: int = config.MIN_DF) -> Corpus:
     log_tf[positive] = 1.0 + np.log(counts[positive])
 
     tfidf = _l2_normalize(log_tf * idf[None, :])
-    # TF-DF 用于聚类：df 越大权重越高，强调“共同设施”而不是“区别性设施”。
+
     tfdf = _l2_normalize(log_tf * np.log1p(df)[None, :].astype(np.float32))
 
     row_norms = np.linalg.norm(tfidf, axis=1)
@@ -223,9 +213,8 @@ def build(min_df: int = config.MIN_DF) -> Corpus:
     corpus.meta["kept_terms_per_city"] = kept_terms_per_city
     return corpus
 
-
 def save(corpus: Corpus) -> dict[str, Path]:
-    """把矩阵、词表、城市表和构建报告写到 03/artifacts/。"""
+    """保存产物。"""
     config.ARTIFACTS.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         config.MATRIX_TFIDF,
@@ -287,9 +276,8 @@ def save(corpus: Corpus) -> dict[str, Path]:
         "meta": config.META_JSON,
     }
 
-
 def load() -> Corpus:
-    """加载 03 的落盘产物；文件缺失时给出可执行的提示。"""
+    """加载产物。"""
     for path in (config.MATRIX_TFIDF, config.COUNTS_NPZ, config.VOCAB_JSON, config.CITIES_CSV):
         if not path.exists():
             raise FileNotFoundError(
@@ -347,9 +335,8 @@ def load() -> Corpus:
     )
     return corpus
 
-
 def find_city(corpus: Corpus, query: str) -> int:
-    """按名称或 geonameid 找城市；同名时取人口最大的那座。"""
+    """查找城市。"""
     query = query.strip()
     if not query:
         raise ValueError("城市名为空")
@@ -376,13 +363,12 @@ def find_city(corpus: Corpus, query: str) -> int:
         raise ValueError(f"“{query}”匹配到多座城市：{preview}；请写完整名称或 geonameid")
     raise ValueError(f"词表中没有城市“{query}”；检查拼写，或先运行 01/02 阶段")
 
-
 def city_label(corpus: Corpus, index: int) -> str:
+    """城市标签。"""
     return f"{corpus.names[index]} ({corpus.countries[index]}, {corpus.city_ids[index]})"
 
-
 def term_stats(corpus: Corpus, term: str) -> dict:
-    """给报告/理由用：词项的 df、idf 与总出现次数。"""
+    """词项统计。"""
     j = corpus.term_index.get(term)
     if j is None:
         return {"term": term, "in_vocab": False}
@@ -394,9 +380,8 @@ def term_stats(corpus: Corpus, term: str) -> dict:
         "total": int(corpus.counts[:, j].sum()),
     }
 
-
 def matrix_manifest(corpus: Corpus) -> dict:
-    """复现检查用的指纹：词表顺序 + 矩阵内容。"""
+    """复现指纹。"""
     return {
         "n_cities": corpus.n_cities,
         "n_terms": corpus.n_terms,
@@ -406,9 +391,8 @@ def matrix_manifest(corpus: Corpus) -> dict:
         "params": corpus.params,
     }
 
-
 def summarize_terms(corpus: Corpus, limit: int = 20) -> list[dict]:
-    """按 df 降序列出词项，供 README/报告引用。"""
+    """高频词项。"""
     order = np.argsort(-corpus.df)[:limit]
     return [
         {
@@ -420,8 +404,8 @@ def summarize_terms(corpus: Corpus, limit: int = 20) -> list[dict]:
         for j in order
     ]
 
-
 def iter_city_terms(corpus: Corpus, i: int) -> Iterable[tuple[str, float]]:
+    """遍历城市词项。"""
     row = corpus.counts[i]
     nz = np.nonzero(row)[0]
     for j in nz:

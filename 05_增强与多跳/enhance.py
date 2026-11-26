@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""05a 查询增强：自然语言/结构化 → 词项 → 校验 → 融合 → 检索。
-
-用法：
-    python3 05_增强与多跳/enhance.py --query "romantic Italian city with museums and beaches"
-    python3 05_增强与多跳/enhance.py --prefs "tourism=museum:3" --query "add beaches"
-    python3 05_增强与多跳/enhance.py --query "..." --provider offline
-    python3 05_增强与多跳/enhance.py --clear-cache
-
-有 DESTIMATCH_LLM_KEY / DEEPSEEK_API_KEY 时默认调用模型；否则显式退回
-规则增强，并在输出与日志里标 synthetic=true。
-"""
 from __future__ import annotations
 
 import argparse
@@ -24,15 +13,15 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from destimatch import config  # noqa: E402
-from destimatch import corpus as corpus_io  # noqa: E402
-from destimatch import enhance as enhance_lib  # noqa: E402
-from destimatch import query as query_lib  # noqa: E402
-from destimatch import retrieval  # noqa: E402
-from destimatch.llm import Cache  # noqa: E402
-
+from destimatch import config
+from destimatch import corpus as corpus_io
+from destimatch import enhance as enhance_lib
+from destimatch import query as query_lib
+from destimatch import retrieval
+from destimatch.llm import Cache
 
 def explicit_terms(text: str, corpus) -> dict[str, float]:
+    """抽取显式词项。"""
     found = {}
     for match in re.finditer(r"([a-z_]+=[a-z0-9_]+)", text.lower()):
         term = match.group(1)
@@ -40,8 +29,8 @@ def explicit_terms(text: str, corpus) -> dict[str, float]:
             found[term] = 1.0
     return found
 
-
 def top_query_terms(corpus, vector: np.ndarray, limit: int = 10) -> list[dict]:
+    """取查询高权重词项。"""
     order = np.argsort(-vector)
     out = []
     for j in order:
@@ -56,8 +45,8 @@ def top_query_terms(corpus, vector: np.ndarray, limit: int = 10) -> list[dict]:
         )
     return out
 
-
 def print_record(record: dict, hits: list[dict]) -> None:
+    """打印增强结果。"""
     print("=" * 78)
     print("DestiMatch · 05a 查询增强（L15）")
     print("=" * 78)
@@ -94,8 +83,8 @@ def print_record(record: dict, hits: list[dict]) -> None:
               f"{hit['score']:>8.4f}  {reason}")
     print()
 
-
 def main() -> int:
+    """命令行入口。"""
     parser = argparse.ArgumentParser(description="DestiMatch L15 查询增强")
     parser.add_argument("--query", help="自然语言请求")
     parser.add_argument("--prefs", help="结构化词项，如 tourism=museum:3,natural=beach:2")
@@ -159,7 +148,7 @@ def main() -> int:
 
     config.ENHANCE_LOG.parent.mkdir(parents=True, exist_ok=True)
     log_payload = dict(record)
-    # 日志里保留提示词和原始响应，但不重复写 277 维向量。
+
     log_payload["type"] = "enhance"
     with config.ENHANCE_LOG.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(log_payload, ensure_ascii=False) + "\n")
@@ -170,7 +159,6 @@ def main() -> int:
         print_record(record, hits)
         print(f"耗时 {elapsed_ms:.1f} ms · 日志 {config.ENHANCE_LOG}")
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -1,15 +1,3 @@
-"""06 评测的核心：三组查询、系统封装、指标与失败归因。
-
-设计取舍：
-- 留一标签（loo）把每座城 TF-IDF 最高的 5 个词项藏起来，用剩余词项检索，
-  看能否把源城市找回来，并统计藏起来的词项在 top-10 里的覆盖率。
-- 30 条人工 profile 用 ``terms`` 作为结构化基线查询，用 ``query`` 做增强；
-  相关性 = 命中预期词项的比例，国家作为对所有系统一致的硬过滤。
-- 20 条多跳查询只给 3–4 个通用偏好，条件由第二跳的窄化/放宽负责。
-
-这里只做确定性计算；LLM 增强的实时调用在 05 阶段，评测默认用规则增强，
-并在记录里标 ``synthetic=true``。
-"""
 from __future__ import annotations
 
 import hashlib
@@ -48,18 +36,18 @@ MULTIHOP_SYSTEMS = ("baseline", "narrow", "relax", "chain")
 BM25_GRID = ((1.2, 0.75), (0.9, 0.75), (1.5, 0.75), (2.0, 0.75), (1.2, 0.5), (1.2, 1.0))
 ALPHA_GRID = (0.25, 0.5, 0.75, 1.0)
 
-
 def split_of(qid: str, seed: int = SEED) -> str:
+    """按 id 划分验证/测试。"""
     digest = hashlib.sha256(f"{seed}:{qid}".encode("utf-8")).digest()
     return "validation" if digest[0] % 2 == 0 else "test"
 
-
 def _norm(vector: np.ndarray) -> np.ndarray:
+    """L2 归一化。"""
     norm = float(np.linalg.norm(vector))
     return vector / norm if norm > 0 else vector
 
-
 def build_loo(corpus: Corpus) -> list[dict]:
+    """构造留一标签查询。"""
     queries = []
     for i in range(corpus.n_cities):
         nz = np.nonzero(corpus.counts[i])[0]
@@ -91,12 +79,12 @@ def build_loo(corpus: Corpus) -> list[dict]:
         )
     return queries
 
-
 def _profile_prefs(terms: list[str]) -> dict[str, float]:
+    """构造 profile 偏好。"""
     return {term: (3.0 if i == 0 else 2.0) for i, term in enumerate(terms)}
 
-
 def load_profiles(corpus: Corpus, path: Path | None = None) -> list[dict]:
+    """加载人工 profile。"""
     path = path or config.STAGE06 / "queries" / "profiles.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
     queries = []
@@ -130,8 +118,8 @@ def load_profiles(corpus: Corpus, path: Path | None = None) -> list[dict]:
         )
     return queries
 
-
 def load_multihop(corpus: Corpus, path: Path | None = None) -> list[dict]:
+    """加载多跳查询。"""
     path = path or config.STAGE06 / "queries" / "multihop.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
     queries = []
@@ -142,7 +130,7 @@ def load_multihop(corpus: Corpus, path: Path | None = None) -> list[dict]:
             raise ValueError(f"{item['id']} 找不到城市 {item['city']}：{error}") from None
         hidden = [t.lower() for t in item.get("hidden", [])]
         if item.get("base_terms"):
-            # 用户式查询：只给少量通用偏好，不把整座城市的指纹交给第一跳。
+
             prefs = {term.lower(): 2.0 for term in item["base_terms"]}
             missing = [term for term in prefs if term not in corpus.term_index]
             if missing:
@@ -173,9 +161,10 @@ def load_multihop(corpus: Corpus, path: Path | None = None) -> list[dict]:
         )
     return queries
 
-
 class Runner:
+    """评测执行器。"""
     def __init__(self, corpus: Corpus, seed: int = SEED, k: int = K):
+        """初始化。"""
         self.corpus = corpus
         self.seed = seed
         self.k = k
@@ -185,22 +174,26 @@ class Runner:
         self._bm25: dict[tuple[float, float], np.ndarray] = {}
 
     def bm25_contrib(self, k1: float, b: float) -> np.ndarray:
+        """计算 BM25 词项贡献。"""
         key = (k1, b)
         if key not in self._bm25:
             self._bm25[key] = retrieval.bm25_contrib(self.corpus, k1, b)
         return self._bm25[key]
 
     def _search_binary(self, query: np.ndarray, k: int) -> list[dict]:
+        """二值检索。"""
         scores = (self.binary @ query) / self.doc_norm
         return retrieval.rank_from_scores(scores, self.corpus, k)
 
     def _search_bm25(self, prefs: Mapping[str, float], k: int, params: tuple[float, float]) -> list[dict]:
+        """BM25 检索。"""
         hits, _ = retrieval.search_bm25(
             self.corpus, prefs, k, k1=params[0], b=params[1], contrib=self.bm25_contrib(*params)
         )
         return hits
 
     def loo_metrics(self, query: dict, system: str, bm25_params: tuple[float, float]) -> dict:
+        """计算留一指标。"""
         gold = query["gold_index"]
         exclude = [gold]
         if system == "tfidf":
@@ -269,6 +262,7 @@ class Runner:
         }
 
     def profile_vector(self, query: dict, system: str, alpha: float) -> np.ndarray:
+        """构造 profile 向量。"""
         base = query["base_vector"]
         if system == "tfidf":
             return base
@@ -289,6 +283,7 @@ class Runner:
         raise ValueError(f"未知 profile 系统 {system}")
 
     def profile_metrics(self, query: dict, system: str, bm25_params: tuple[float, float], alpha: float) -> dict:
+        """计算 profile 指标。"""
         countries = query["countries"]
         allowed = None
         if countries:
@@ -336,6 +331,7 @@ class Runner:
         }
 
     def multihop_metrics(self, query: dict, system: str, k: int | None = None) -> dict:
+        """计算多跳指标。"""
         k = k or self.k
         prefs = query["base_prefs"]
         vector = query["base_vector"]
@@ -381,13 +377,13 @@ class Runner:
             "top3": [{"name": hit["name"], "country": hit["country"], "score": hit["score"]} for hit in hits[:3]],
         }
 
-
 def _mean(records: Iterable[dict], key: str) -> float:
+    """求均值。"""
     values = [float(record[key]) for record in records if key in record]
     return round(float(np.mean(values)), 4) if values else 0.0
 
-
 def aggregate(records: list[dict]) -> dict:
+    """聚合指标。"""
     grouped: dict[str, dict[str, list[dict]]] = {}
     for record in records:
         grouped.setdefault(record["suite"], {}).setdefault(record["system"], []).append(record)
@@ -421,8 +417,8 @@ def aggregate(records: list[dict]) -> dict:
             out[suite][system] = metrics
     return out
 
-
 def tune_bm25(runner: Runner, loo_queries: list[dict]) -> dict:
+    """调 BM25 参数。"""
     validation = [q for q in loo_queries if q["split"] == "validation"]
     table = []
     for k1, b in BM25_GRID:
@@ -431,8 +427,8 @@ def tune_bm25(runner: Runner, loo_queries: list[dict]) -> dict:
     best = max(table, key=lambda row: (row["hidden_mrr"], row["hidden_recall@10"], -row["k1"], -row["b"]))
     return {"grid": table, "best": {"k1": best["k1"], "b": best["b"]}, "n_validation": len(validation)}
 
-
 def tune_alpha(runner: Runner, profiles: list[dict], bm25_params: tuple[float, float]) -> dict:
+    """调融合系数。"""
     validation = [q for q in profiles if q["split"] == "validation"]
     table = []
     for alpha in ALPHA_GRID:
@@ -441,7 +437,6 @@ def tune_alpha(runner: Runner, profiles: list[dict], bm25_params: tuple[float, f
     best = max(table, key=lambda row: (row["precision@10"], row["mrr"], -row["alpha"]))
     return {"grid": table, "best": {"alpha": best["alpha"]}, "n_validation": len(validation)}
 
-
 def evaluate_queries(
     runner: Runner,
     queries: list[dict],
@@ -449,6 +444,7 @@ def evaluate_queries(
     bm25_params: tuple[float, float],
     alpha: float,
 ) -> list[dict]:
+    """跑一批查询。"""
     records = []
     for query in queries:
         if split != "all" and query["split"] != split:
@@ -464,9 +460,8 @@ def evaluate_queries(
                 records.append(runner.multihop_metrics(query, system))
     return records
 
-
 def comparisons(records: list[dict], seed: int = SEED, samples: int = 1000) -> list[dict]:
-    """每个 suite 内，各系统 vs 基线的配对重采样。"""
+    """配对重采样比较。"""
     baselines = {"loo": "tfidf", "profiles": "tfidf", "multihop": "baseline"}
     primary = {
         "loo": "hidden_mrr",
@@ -508,8 +503,8 @@ def comparisons(records: list[dict], seed: int = SEED, samples: int = 1000) -> l
         row.update(adjusted.get(key, {}))
     return out
 
-
 def attribute_failures(queries: list[dict], records: list[dict], limit: int = 30) -> dict:
+    """失败归因。"""
     by_id = {query["id"]: query for query in queries}
     failures = []
     for record in records:

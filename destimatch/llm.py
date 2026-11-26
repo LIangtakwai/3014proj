@@ -1,18 +1,3 @@
-"""OpenAI 兼容的 Chat Completions 客户端。
-
-请求形状与错误处理参考 ``LLM_IR_System_Assignment/assignment/llm_lab.py``，
-但这里按 DestiMatch 的需要改成项目内的实现：密钥只从环境变量读、可缓存、
-错误信息不回显响应体。只依赖标准库；不在导入时读密钥、不发请求。
-
-密钥从环境变量读取，不写进仓库：
-
-    export DESTIMATCH_LLM_KEY=...
-    # 或 DEEPSEEK_API_KEY=...
-
-没有密钥时，05 阶段会显式退回规则增强，并在每条记录里标
-``provider="offline-rules"`` / ``synthetic=true``，避免把规则结果
-冒充成模型输出。
-"""
 from __future__ import annotations
 
 import json
@@ -33,18 +18,18 @@ DEFAULT_CONFIG = {
     "extra_body": {"thinking": {"type": "disabled"}},
 }
 
-
 class LLMError(RuntimeError):
-    """安全的错误信息：不包含响应体、请求头或密钥。"""
+    """安全的模型错误。"""
 
     def __init__(self, message: str, status: int | None = None):
+        """初始化。"""
         super().__init__(message)
         self.status = status
         self.retryable = status in (429, 502, 503, 504)
 
-
 @dataclass
 class LLMConfig:
+    """模型配置。"""
     base_url: str
     model: str
     token_parameter: str = "max_tokens"
@@ -54,6 +39,7 @@ class LLMConfig:
 
     @classmethod
     def from_file(cls, path: Path | str) -> "LLMConfig":
+        """从 JSON 读配置。"""
         payload = dict(DEFAULT_CONFIG)
         path = Path(path)
         if path.exists():
@@ -67,19 +53,19 @@ class LLMConfig:
             extra_body=payload.get("extra_body", {}),
         )
 
-
 def api_key() -> str | None:
+    """读可选 key。"""
     for name in ("DESTIMATCH_LLM_KEY", "DEEPSEEK_API_KEY"):
         value = os.environ.get(name, "").strip()
         if value:
             return value
     return None
 
-
 class ChatLLM:
-    """一次请求一个 ``complete``；最多重试一次可重试错误。"""
+    """OpenAI 兼容客户端。"""
 
     def __init__(self, config: LLMConfig, key: str):
+        """初始化。"""
         base = config.base_url.rstrip("/")
         parsed = urlparse(base)
         if parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password or parsed.query:
@@ -92,6 +78,7 @@ class ChatLLM:
         self.calls: list[dict] = []
 
     def payload(self, messages: list[dict], max_tokens: int) -> dict:
+        """构造请求体。"""
         body = dict(self.config.extra_body)
         body.update(model=self.config.model, messages=messages, stream=False)
         body[self.config.token_parameter] = max_tokens
@@ -100,6 +87,7 @@ class ChatLLM:
         return body
 
     def complete(self, messages: list[dict], max_tokens: int = 256, timeout_s: float | None = None) -> dict:
+        """调用模型。"""
         if not 1 <= max_tokens <= 1024:
             raise ValueError("max_tokens 必须在 1–1024")
         body = self.payload(messages, max_tokens)
@@ -141,7 +129,7 @@ class ChatLLM:
                     time.sleep(1.0)
                     continue
                 raise last from None
-        else:  # pragma: no cover - 循环只在 raise 或 break 时结束
+        else:
             raise last or LLMError("请求失败")
 
         choice = payload["choices"][0]
@@ -161,18 +149,20 @@ class ChatLLM:
             raise LLMError("模型返回空文本；检查 finish_reason 或关闭 thinking")
         return record
 
-
 class Cache:
-    """按请求指纹缓存；缓存键包含提示词版本、模型、查询和词表指纹。"""
+    """缓存。"""
 
     def __init__(self, directory: Path | str, enabled: bool = True):
+        """初始化。"""
         self.directory = Path(directory)
         self.enabled = enabled
 
     def path(self, key: str) -> Path:
+        """缓存文件路径。"""
         return self.directory / f"{key}.json"
 
     def get(self, key: str) -> dict | None:
+        """读缓存。"""
         if not self.enabled:
             return None
         path = self.path(key)
@@ -186,12 +176,14 @@ class Cache:
         return payload
 
     def put(self, key: str, payload: dict) -> Path:
+        """写缓存。"""
         self.directory.mkdir(parents=True, exist_ok=True)
         path = self.path(key)
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         return path
 
     def clear(self) -> int:
+        """清空缓存。"""
         if not self.directory.exists():
             return 0
         count = 0

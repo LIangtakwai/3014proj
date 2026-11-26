@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-26 15:37:35",
- "command": "06_评测/evaluate.py --split test",
- "split": "test",
+ "generated_at": "2026-11-26 16:39:19",
+ "command": "06_评测/evaluate.py --suite multihop --split all",
+ "split": "all",
  "seed": 3014,
  "corpus": {
   "n_cities": 996,
@@ -26,11 +26,11 @@
   },
   "alpha": 0.25
  },
- "metrics_sha256": "eb92189ffe619190e70081a5b78faa7c9d828e4c38de4ce4f4fbaccd4c2e8634",
+ "metrics_sha256": "b79eef52e3c2471f9d641b977493d8d336b5f5eaa1fe411383d8de83a5755c69",
  "files": {
-  "metrics": "/Users/dede/Desktop/3014/3014proj/06_评测/results/metrics_test.json",
-  "per_query": "/Users/dede/Desktop/3014/3014proj/06_评测/results/per_query_test.jsonl",
-  "failures": "/Users/dede/Desktop/3014/3014proj/06_评测/results/failures_test.json",
-  "report": "/Users/dede/Desktop/3014/3014proj/06_评测/results/report_test.md"
+  "metrics": "/Users/dede/Desktop/3014/3014proj/06_评测/results/metrics_all.json",
+  "per_query": "/Users/dede/Desktop/3014/3014proj/06_评测/results/per_query_all.jsonl",
+  "failures": "/Users/dede/Desktop/3014/3014proj/06_评测/results/failures_all.json",
+  "report": "/Users/dede/Desktop/3014/3014proj/06_评测/results/report_all.md"
  }
 }
