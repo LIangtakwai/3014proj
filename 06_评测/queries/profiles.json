@@ -1,0 +1,339 @@
+[
+ {
+  "id": "P01",
+  "query": "Italian city with Renaissance art, museums and good restaurants",
+  "terms": [
+   "tourism=museum",
+   "tourism=artwork",
+   "amenity=restaurant"
+  ],
+  "countries": [
+   "IT"
+  ],
+  "min_match": 0.5
+ },
+ {
+  "id": "P02",
+  "query": "Japanese city with temples, gardens and traditional streets",
+  "terms": [
+   "amenity=place_of_worship",
+   "leisure=garden",
+   "historic=temple"
+  ],
+  "countries": [
+   "JP"
+  ],
+  "min_match": 0.5
+ },
+ {
+  "id": "P03",
+  "query": "sunny beach destination with nightlife and bars",
+  "terms": [
+   "natural=beach",
+   "amenity=nightclub",
+   "amenity=bar"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P04",
+  "query": "ski resort with cable cars and mountain views",
+  "terms": [
+   "sport=skiing",
+   "aerialway=cable_car",
+   "aerialway=chair_lift"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P05",
+  "query": "family city with theme parks, a zoo and an aquarium",
+  "terms": [
+   "tourism=theme_park",
+   "tourism=zoo",
+   "tourism=aquarium"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P06",
+  "query": "historic town with a castle, old walls and monuments",
+  "terms": [
+   "historic=castle",
+   "historic=citywalls",
+   "historic=monument"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P07",
+  "query": "city for museums and art galleries",
+  "terms": [
+   "tourism=museum",
+   "tourism=gallery",
+   "shop=art"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P08",
+  "query": "hiking base with mountains and a nature reserve",
+  "terms": [
+   "sport=hiking",
+   "natural=peak",
+   "leisure=nature_reserve"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P09",
+  "query": "romantic city with gardens, viewpoints and a castle",
+  "terms": [
+   "leisure=garden",
+   "tourism=viewpoint",
+   "historic=castle"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P10",
+  "query": "food market, cafes and a good bakery",
+  "terms": [
+   "amenity=marketplace",
+   "amenity=cafe",
+   "shop=bakery"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P11",
+  "query": "architecture trip with churches and monuments",
+  "terms": [
+   "amenity=place_of_worship",
+   "historic=church",
+   "historic=monument"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P12",
+  "query": "ruins and archaeology with an ancient fort",
+  "terms": [
+   "historic=ruins",
+   "historic=archaeological_site",
+   "historic=fort"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P13",
+  "query": "surf town with a long beach",
+  "terms": [
+   "sport=surfing",
+   "natural=beach"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P14",
+  "query": "diving destination with a bay and a beach",
+  "terms": [
+   "sport=diving",
+   "natural=bay",
+   "natural=beach"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P15",
+  "query": "golf resort with a course and hotels",
+  "terms": [
+   "sport=golf",
+   "leisure=golf_course",
+   "tourism=resort"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P16",
+  "query": "camping trip in nature with mountains",
+  "terms": [
+   "tourism=camp_site",
+   "leisure=nature_reserve",
+   "natural=peak"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P17",
+  "query": "shopping break with souvenirs and a mall",
+  "terms": [
+   "shop=gift",
+   "shop=souvenir",
+   "shop=mall"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P18",
+  "query": "theatre, cinema and nightlife",
+  "terms": [
+   "amenity=theatre",
+   "amenity=cinema",
+   "amenity=bar"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P19",
+  "query": "casino and spa weekend with a hotel",
+  "terms": [
+   "amenity=casino",
+   "leisure=spa",
+   "tourism=hotel"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P20",
+  "query": "hot springs, caves and a park",
+  "terms": [
+   "natural=hot_spring",
+   "natural=cave_entrance",
+   "leisure=park"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P21",
+  "query": "palace and manor houses with gardens",
+  "terms": [
+   "historic=palace",
+   "historic=manor",
+   "leisure=garden"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P22",
+  "query": "towers, bridges and a good viewpoint",
+  "terms": [
+   "historic=tower",
+   "historic=bridge",
+   "tourism=viewpoint"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P23",
+  "query": "local bakeries, clothes shops and a cafe",
+  "terms": [
+   "shop=bakery",
+   "shop=clothes",
+   "amenity=cafe"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P24",
+  "query": "museum and memorials for a history weekend",
+  "terms": [
+   "tourism=museum",
+   "historic=memorial",
+   "historic=monument"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P25",
+  "query": "marina, bay and beach for a sailing holiday",
+  "terms": [
+   "leisure=marina",
+   "natural=bay",
+   "natural=beach"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P26",
+  "query": "stadium, cycling and climbing",
+  "terms": [
+   "leisure=stadium",
+   "sport=cycling",
+   "sport=climbing"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P27",
+  "query": "zoo and aquarium for kids",
+  "terms": [
+   "tourism=zoo",
+   "tourism=aquarium",
+   "tourism=theme_park"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P28",
+  "query": "heritage buildings, a monastery and a church",
+  "terms": [
+   "historic=heritage",
+   "historic=monastery",
+   "historic=church"
+  ],
+  "countries": [],
+  "min_match": 0.5
+ },
+ {
+  "id": "P29",
+  "query": "French city with wine cellars, restaurants and bakeries",
+  "terms": [
+   "tourism=wine_cellar",
+   "amenity=restaurant",
+   "shop=bakery"
+  ],
+  "countries": [
+   "FR"
+  ],
+  "min_match": 0.5
+ },
+ {
+  "id": "P30",
+  "query": "Spanish city with old gates, walls and a castle",
+  "terms": [
+   "historic=city_gate",
+   "historic=citywalls",
+   "historic=castle"
+  ],
+  "countries": [
+   "ES"
+  ],
+  "min_match": 0.5
+ }
+]

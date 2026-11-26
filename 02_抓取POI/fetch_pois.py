@@ -1,16 +1,4 @@
 # -*- coding: utf-8 -*-
-"""逐城抓 OSM 兴趣点，只保留检索要用的 8 类标签。
-
-相比上一版：
-1. `out tags` 而不是 `out tags center`：不要坐标，省掉服务端拼几何、算中心点的开销；
-2. 落盘前裁剪：只留白名单键，实测能砍掉约 80% 的字节（威尼斯 1204KB → 212KB）；
-3. 不写 version/generator/osm3s 这些应答元信息；
-4. 多镜像 + 冷却重试：连不上就冷一会儿再试，不会因为一次失败就整个退出；
-5. 空结果一律当失败，绝不写空文件。
-
-用法：python3 fetch_pois.py [城市数上限]
-输出：data/pois/<geonameid>.json、data/crawl_log.jsonl
-"""
 import collections
 import csv
 import json

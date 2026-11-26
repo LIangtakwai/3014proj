@@ -1,0 +1,352 @@
+{
+ "total_failures": 14,
+ "counts": {
+  "other": 10,
+  "coverage_missing": 4
+ },
+ "proportions": {
+  "other": 0.7143,
+  "coverage_missing": 0.2857
+ },
+ "samples": [
+  {
+   "id": "loo:1526384",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "other",
+   "query": "Almaty",
+   "gold": "Almaty",
+   "top3": [
+    {
+     "name": "Johor Bahru",
+     "country": "MY",
+     "score": 0.849061
+    },
+    {
+     "name": "Zapopan",
+     "country": "MX",
+     "score": 0.847131
+    },
+    {
+     "name": "Guadalajara",
+     "country": "MX",
+     "score": 0.845487
+    }
+   ]
+  },
+  {
+   "id": "loo:2644688",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "coverage_missing",
+   "query": "Leeds",
+   "gold": "Leeds",
+   "top3": [
+    {
+     "name": "Glasgow",
+     "country": "GB",
+     "score": 0.714591
+    },
+    {
+     "name": "Melbourne",
+     "country": "AU",
+     "score": 0.697277
+    },
+    {
+     "name": "Liverpool",
+     "country": "GB",
+     "score": 0.683284
+    }
+   ]
+  },
+  {
+   "id": "loo:2964574",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "other",
+   "query": "Dublin",
+   "gold": "Dublin",
+   "top3": [
+    {
+     "name": "Fukuoka",
+     "country": "JP",
+     "score": 0.794323
+    },
+    {
+     "name": "Copenhagen",
+     "country": "DK",
+     "score": 0.793561
+    },
+    {
+     "name": "Valparaiso",
+     "country": "CL",
+     "score": 0.779301
+    }
+   ]
+  },
+  {
+   "id": "loo:3143244",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "coverage_missing",
+   "query": "Oslo",
+   "gold": "Oslo",
+   "top3": [
+    {
+     "name": "Budapest",
+     "country": "HU",
+     "score": 0.652812
+    },
+    {
+     "name": "The Hague",
+     "country": "NL",
+     "score": 0.65061
+    },
+    {
+     "name": "Sydney",
+     "country": "AU",
+     "score": 0.637726
+    }
+   ]
+  },
+  {
+   "id": "loo:315368",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "other",
+   "query": "Erzurum",
+   "gold": "Erzurum",
+   "top3": [
+    {
+     "name": "Bukhara",
+     "country": "UZ",
+     "score": 0.685694
+    },
+    {
+     "name": "Ardabil",
+     "country": "IR",
+     "score": 0.674623
+    },
+    {
+     "name": "Mersin",
+     "country": "TR",
+     "score": 0.670635
+    }
+   ]
+  },
+  {
+   "id": "loo:3173435",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "other",
+   "query": "Milan",
+   "gold": "Milan",
+   "top3": [
+    {
+     "name": "Valencia",
+     "country": "ES",
+     "score": 0.766897
+    },
+    {
+     "name": "Bologna",
+     "country": "IT",
+     "score": 0.76475
+    },
+    {
+     "name": "Sao Paulo",
+     "country": "BR",
+     "score": 0.757801
+    }
+   ]
+  },
+  {
+   "id": "loo:360502",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "other",
+   "query": "Luxor",
+   "gold": "Luxor",
+   "top3": [
+    {
+     "name": "Bahir Dar",
+     "country": "ET",
+     "score": 0.814977
+    },
+    {
+     "name": "Vinh",
+     "country": "VN",
+     "score": 0.805832
+    },
+    {
+     "name": "Hoi An",
+     "country": "VN",
+     "score": 0.805768
+    }
+   ]
+  },
+  {
+   "id": "loo:4930956",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "other",
+   "query": "Boston",
+   "gold": "Boston",
+   "top3": [
+    {
+     "name": "Brisbane",
+     "country": "AU",
+     "score": 0.839518
+    },
+    {
+     "name": "Florianopolis",
+     "country": "BR",
+     "score": 0.830545
+    },
+    {
+     "name": "Reykjavik",
+     "country": "IS",
+     "score": 0.827002
+    }
+   ]
+  },
+  {
+   "id": "loo:5368361",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "other",
+   "query": "Los Angeles",
+   "gold": "Los Angeles",
+   "top3": [
+    {
+     "name": "Curitiba",
+     "country": "BR",
+     "score": 0.818191
+    },
+    {
+     "name": "Kuala Lumpur",
+     "country": "MY",
+     "score": 0.810293
+    },
+    {
+     "name": "Laval",
+     "country": "CA",
+     "score": 0.804147
+    }
+   ]
+  },
+  {
+   "id": "loo:611717",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "other",
+   "query": "Tbilisi",
+   "gold": "Tbilisi",
+   "top3": [
+    {
+     "name": "Yerevan",
+     "country": "AM",
+     "score": 0.813781
+    },
+    {
+     "name": "Iztapalapa",
+     "country": "MX",
+     "score": 0.808209
+    },
+    {
+     "name": "Guangzhou",
+     "country": "CN",
+     "score": 0.787377
+    }
+   ]
+  },
+  {
+   "id": "loo:709717",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "other",
+   "query": "Donetsk",
+   "gold": "Donetsk",
+   "top3": [
+    {
+     "name": "Dushanbe",
+     "country": "TJ",
+     "score": 0.849872
+    },
+    {
+     "name": "Atyrau",
+     "country": "KZ",
+     "score": 0.843367
+    },
+    {
+     "name": "Oral",
+     "country": "KZ",
+     "score": 0.831439
+    }
+   ]
+  },
+  {
+   "id": "loo:750269",
+   "suite": "loo",
+   "system": "tfidf",
+   "reason": "other",
+   "query": "Bursa",
+   "gold": "Bursa",
+   "top3": [
+    {
+     "name": "Diyarbakir",
+     "country": "TR",
+     "score": 0.768635
+    },
+    {
+     "name": "Mashhad",
+     "country": "IR",
+     "score": 0.76822
+    },
+    {
+     "name": "Murcia",
+     "country": "ES",
+     "score": 0.765966
+    }
+   ]
+  },
+  {
+   "id": "multihop:M18",
+   "suite": "multihop",
+   "system": "relax",
+   "reason": "coverage_missing",
+   "query": "city with many castles and museums",
+   "top3": [
+    {
+     "name": "Tunis",
+     "country": "TN",
+     "score": 0.269838
+    }
+   ]
+  },
+  {
+   "id": "multihop:M19",
+   "suite": "multihop",
+   "system": "relax",
+   "reason": "coverage_missing",
+   "query": "city with many archaeological sites and museums",
+   "top3": [
+    {
+     "name": "Phra Nakhon Si Ayutthaya",
+     "country": "TH",
+     "score": 0.346265
+    },
+    {
+     "name": "Gyeongju",
+     "country": "KR",
+     "score": 0.305143
+    },
+    {
+     "name": "Plovdiv",
+     "country": "BG",
+     "score": 0.280346
+    }
+   ]
+  }
+ ],
+ "note": "规则归因，只用于报告失败类型占比，不等同于人工逐条判定。"
+}

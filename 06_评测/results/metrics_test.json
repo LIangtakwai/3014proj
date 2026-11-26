@@ -1,0 +1,754 @@
+{
+ "meta": {
+  "generated_at": "2026-11-26 15:37:35",
+  "split": "test",
+  "suite": "all",
+  "seed": 3014,
+  "k": 10,
+  "samples": 1000,
+  "elapsed_s": 1.557,
+  "corpus": {
+   "n_cities": 996,
+   "n_terms": 277,
+   "vocab_sha256": "4bc442ed2b7f35ee2f699f0b02de618a276fe9e93ea709d4c0185cc0539e4a31",
+   "tfidf_sha256": "723dc3dd003cdfdcf0893098871c91f9543145ac712ca22e167159b88deb1cb8",
+   "counts_sha256": "9f40856e4815a2e87d89f9305b2e9f16a74013e7f4a07c3102b9c0938f96c12b",
+   "params": {
+    "min_df": 5,
+    "idf_formula": "ln((N+1)/(df+1)) + 1",
+    "tf_formula": "1 + ln(count)",
+    "normalization": "L2 row",
+    "tfdf": "(1+ln(count)) * ln(1+df), L2 row",
+    "n_cities": 996,
+    "n_terms": 277
+   }
+  },
+  "counts": {
+   "loo": 482,
+   "profiles": 15,
+   "multihop": 8
+  },
+  "tuned": {
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.5
+   },
+   "alpha": 0.25
+  }
+ },
+ "metrics": {
+  "loo": {
+   "binary": {
+    "hidden_top1": 0.6726,
+    "hidden_mrr": 0.7409,
+    "hidden_ndcg": 0.777,
+    "hidden_recall@10": 0.8913,
+    "n": 482
+   },
+   "bm25": {
+    "hidden_top1": 0.8618,
+    "hidden_mrr": 0.8988,
+    "hidden_ndcg": 0.9161,
+    "hidden_recall@10": 0.9697,
+    "n": 482
+   },
+   "tfidf": {
+    "hidden_top1": 0.6651,
+    "hidden_mrr": 0.7409,
+    "hidden_ndcg": 0.7765,
+    "hidden_recall@10": 0.888,
+    "n": 482
+   }
+  },
+  "multihop": {
+   "baseline": {
+    "gold_recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "condition_satisfaction@10": 0.0375,
+    "mean_shortfall": 0.0,
+    "n": 8
+   },
+   "chain": {
+    "gold_recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "condition_satisfaction@10": 0.0,
+    "mean_shortfall": 0.0,
+    "n": 8
+   },
+   "narrow": {
+    "gold_recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "condition_satisfaction@10": 0.0875,
+    "mean_shortfall": 9.125,
+    "n": 8
+   },
+   "relax": {
+    "gold_recall@10": 0.75,
+    "mrr": 0.2451,
+    "ndcg@10": 0.3596,
+    "condition_satisfaction@10": 0.6375,
+    "mean_shortfall": 3.625,
+    "n": 8
+   }
+  },
+  "profiles": {
+   "bm25": {
+    "precision@10": 1.0,
+    "tag_precision@10": 0.9556,
+    "mrr": 1.0,
+    "ndcg@10": 0.9961,
+    "n": 15
+   },
+   "fused": {
+    "precision@10": 0.9667,
+    "tag_precision@10": 0.9044,
+    "mrr": 0.9333,
+    "ndcg@10": 0.9714,
+    "n": 15
+   },
+   "nl_translate": {
+    "precision@10": 0.9,
+    "tag_precision@10": 0.8367,
+    "mrr": 0.9333,
+    "ndcg@10": 0.9479,
+    "n": 15
+   },
+   "random_expansion": {
+    "precision@10": 0.96,
+    "tag_precision@10": 0.8978,
+    "mrr": 0.9333,
+    "ndcg@10": 0.9739,
+    "n": 15
+   },
+   "structured_expand": {
+    "precision@10": 0.8733,
+    "tag_precision@10": 0.8033,
+    "mrr": 0.8651,
+    "ndcg@10": 0.9365,
+    "n": 15
+   },
+   "tfidf": {
+    "precision@10": 0.96,
+    "tag_precision@10": 0.9022,
+    "mrr": 0.9333,
+    "ndcg@10": 0.9703,
+    "n": 15
+   },
+   "truncation": {
+    "precision@10": 0.9533,
+    "tag_precision@10": 0.8711,
+    "mrr": 0.9667,
+    "ndcg@10": 0.976,
+    "n": 15
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "suite": "loo",
+   "system": "binary",
+   "baseline": "tfidf",
+   "metric": "hidden_mrr",
+   "mean_system": 0.7409,
+   "mean_baseline": 0.7409,
+   "n": 482,
+   "mean_diff": 5.6e-05,
+   "ci_low": -0.012996,
+   "ci_high": 0.011829,
+   "p_value": 0.942,
+   "significant_0.05": false,
+   "p_raw": 0.942,
+   "p_holm": 1.0
+  },
+  {
+   "suite": "loo",
+   "system": "bm25",
+   "baseline": "tfidf",
+   "metric": "hidden_mrr",
+   "mean_system": 0.8988,
+   "mean_baseline": 0.7409,
+   "n": 482,
+   "mean_diff": 0.157925,
+   "ci_low": 0.140964,
+   "ci_high": 0.174602,
+   "p_value": 0.0,
+   "significant_0.05": true,
+   "p_raw": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "suite": "profiles",
+   "system": "bm25",
+   "baseline": "tfidf",
+   "metric": "precision@10",
+   "mean_system": 1.0,
+   "mean_baseline": 0.96,
+   "n": 15,
+   "mean_diff": 0.04,
+   "ci_low": 0.006667,
+   "ci_high": 0.086667,
+   "p_value": 0.016,
+   "significant_0.05": false,
+   "p_raw": 0.016,
+   "p_holm": 0.128
+  },
+  {
+   "suite": "profiles",
+   "system": "fused",
+   "baseline": "tfidf",
+   "metric": "precision@10",
+   "mean_system": 0.9667,
+   "mean_baseline": 0.96,
+   "n": 15,
+   "mean_diff": 0.006667,
+   "ci_low": 0.0,
+   "ci_high": 0.02,
+   "p_value": 0.744,
+   "significant_0.05": false,
+   "p_raw": 0.744,
+   "p_holm": 1.0
+  },
+  {
+   "suite": "profiles",
+   "system": "nl_translate",
+   "baseline": "tfidf",
+   "metric": "precision@10",
+   "mean_system": 0.9,
+   "mean_baseline": 0.96,
+   "n": 15,
+   "mean_diff": -0.06,
+   "ci_low": -0.1,
+   "ci_high": -0.02,
+   "p_value": 0.0,
+   "significant_0.05": true,
+   "p_raw": 0.0,
+   "p_holm": 0.0
+  },
+  {
+   "suite": "profiles",
+   "system": "random_expansion",
+   "baseline": "tfidf",
+   "metric": "precision@10",
+   "mean_system": 0.96,
+   "mean_baseline": 0.96,
+   "n": 15,
+   "mean_diff": 0.0,
+   "ci_low": -0.02,
+   "ci_high": 0.02,
+   "p_value": 0.97,
+   "significant_0.05": false,
+   "p_raw": 0.97,
+   "p_holm": 1.0
+  },
+  {
+   "suite": "profiles",
+   "system": "structured_expand",
+   "baseline": "tfidf",
+   "metric": "precision@10",
+   "mean_system": 0.8733,
+   "mean_baseline": 0.96,
+   "n": 15,
+   "mean_diff": -0.086667,
+   "ci_low": -0.246667,
+   "ci_high": 0.013333,
+   "p_value": 0.192,
+   "significant_0.05": false,
+   "p_raw": 0.192,
+   "p_holm": 1.0
+  },
+  {
+   "suite": "profiles",
+   "system": "truncation",
+   "baseline": "tfidf",
+   "metric": "precision@10",
+   "mean_system": 0.9533,
+   "mean_baseline": 0.96,
+   "n": 15,
+   "mean_diff": -0.006667,
+   "ci_low": -0.026667,
+   "ci_high": 0.013333,
+   "p_value": 0.764,
+   "significant_0.05": false,
+   "p_raw": 0.764,
+   "p_holm": 1.0
+  },
+  {
+   "suite": "multihop",
+   "system": "chain",
+   "baseline": "baseline",
+   "metric": "gold_hit",
+   "mean_system": 0.0,
+   "mean_baseline": 0.0,
+   "n": 8,
+   "mean_diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "p_value": 1.0,
+   "p_raw": 1.0,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  {
+   "suite": "multihop",
+   "system": "narrow",
+   "baseline": "baseline",
+   "metric": "gold_hit",
+   "mean_system": 0.0,
+   "mean_baseline": 0.0,
+   "n": 8,
+   "mean_diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "p_value": 1.0,
+   "p_raw": 1.0,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  {
+   "suite": "multihop",
+   "system": "relax",
+   "baseline": "baseline",
+   "metric": "gold_hit",
+   "mean_system": 0.75,
+   "mean_baseline": 0.0,
+   "n": 8,
+   "mean_diff": 0.75,
+   "ci_low": 0.375,
+   "ci_high": 1.0,
+   "p_value": 0.0,
+   "significant_0.05": true,
+   "p_raw": 0.0,
+   "p_holm": 0.0
+  }
+ ],
+ "failures": {
+  "total_failures": 14,
+  "counts": {
+   "other": 10,
+   "coverage_missing": 4
+  },
+  "proportions": {
+   "other": 0.7143,
+   "coverage_missing": 0.2857
+  },
+  "samples": [
+   {
+    "id": "loo:1526384",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "other",
+    "query": "Almaty",
+    "gold": "Almaty",
+    "top3": [
+     {
+      "name": "Johor Bahru",
+      "country": "MY",
+      "score": 0.849061
+     },
+     {
+      "name": "Zapopan",
+      "country": "MX",
+      "score": 0.847131
+     },
+     {
+      "name": "Guadalajara",
+      "country": "MX",
+      "score": 0.845487
+     }
+    ]
+   },
+   {
+    "id": "loo:2644688",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "coverage_missing",
+    "query": "Leeds",
+    "gold": "Leeds",
+    "top3": [
+     {
+      "name": "Glasgow",
+      "country": "GB",
+      "score": 0.714591
+     },
+     {
+      "name": "Melbourne",
+      "country": "AU",
+      "score": 0.697277
+     },
+     {
+      "name": "Liverpool",
+      "country": "GB",
+      "score": 0.683284
+     }
+    ]
+   },
+   {
+    "id": "loo:2964574",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "other",
+    "query": "Dublin",
+    "gold": "Dublin",
+    "top3": [
+     {
+      "name": "Fukuoka",
+      "country": "JP",
+      "score": 0.794323
+     },
+     {
+      "name": "Copenhagen",
+      "country": "DK",
+      "score": 0.793561
+     },
+     {
+      "name": "Valparaiso",
+      "country": "CL",
+      "score": 0.779301
+     }
+    ]
+   },
+   {
+    "id": "loo:3143244",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "coverage_missing",
+    "query": "Oslo",
+    "gold": "Oslo",
+    "top3": [
+     {
+      "name": "Budapest",
+      "country": "HU",
+      "score": 0.652812
+     },
+     {
+      "name": "The Hague",
+      "country": "NL",
+      "score": 0.65061
+     },
+     {
+      "name": "Sydney",
+      "country": "AU",
+      "score": 0.637726
+     }
+    ]
+   },
+   {
+    "id": "loo:315368",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "other",
+    "query": "Erzurum",
+    "gold": "Erzurum",
+    "top3": [
+     {
+      "name": "Bukhara",
+      "country": "UZ",
+      "score": 0.685694
+     },
+     {
+      "name": "Ardabil",
+      "country": "IR",
+      "score": 0.674623
+     },
+     {
+      "name": "Mersin",
+      "country": "TR",
+      "score": 0.670635
+     }
+    ]
+   },
+   {
+    "id": "loo:3173435",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "other",
+    "query": "Milan",
+    "gold": "Milan",
+    "top3": [
+     {
+      "name": "Valencia",
+      "country": "ES",
+      "score": 0.766897
+     },
+     {
+      "name": "Bologna",
+      "country": "IT",
+      "score": 0.76475
+     },
+     {
+      "name": "Sao Paulo",
+      "country": "BR",
+      "score": 0.757801
+     }
+    ]
+   },
+   {
+    "id": "loo:360502",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "other",
+    "query": "Luxor",
+    "gold": "Luxor",
+    "top3": [
+     {
+      "name": "Bahir Dar",
+      "country": "ET",
+      "score": 0.814977
+     },
+     {
+      "name": "Vinh",
+      "country": "VN",
+      "score": 0.805832
+     },
+     {
+      "name": "Hoi An",
+      "country": "VN",
+      "score": 0.805768
+     }
+    ]
+   },
+   {
+    "id": "loo:4930956",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "other",
+    "query": "Boston",
+    "gold": "Boston",
+    "top3": [
+     {
+      "name": "Brisbane",
+      "country": "AU",
+      "score": 0.839518
+     },
+     {
+      "name": "Florianopolis",
+      "country": "BR",
+      "score": 0.830545
+     },
+     {
+      "name": "Reykjavik",
+      "country": "IS",
+      "score": 0.827002
+     }
+    ]
+   },
+   {
+    "id": "loo:5368361",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "other",
+    "query": "Los Angeles",
+    "gold": "Los Angeles",
+    "top3": [
+     {
+      "name": "Curitiba",
+      "country": "BR",
+      "score": 0.818191
+     },
+     {
+      "name": "Kuala Lumpur",
+      "country": "MY",
+      "score": 0.810293
+     },
+     {
+      "name": "Laval",
+      "country": "CA",
+      "score": 0.804147
+     }
+    ]
+   },
+   {
+    "id": "loo:611717",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "other",
+    "query": "Tbilisi",
+    "gold": "Tbilisi",
+    "top3": [
+     {
+      "name": "Yerevan",
+      "country": "AM",
+      "score": 0.813781
+     },
+     {
+      "name": "Iztapalapa",
+      "country": "MX",
+      "score": 0.808209
+     },
+     {
+      "name": "Guangzhou",
+      "country": "CN",
+      "score": 0.787377
+     }
+    ]
+   },
+   {
+    "id": "loo:709717",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "other",
+    "query": "Donetsk",
+    "gold": "Donetsk",
+    "top3": [
+     {
+      "name": "Dushanbe",
+      "country": "TJ",
+      "score": 0.849872
+     },
+     {
+      "name": "Atyrau",
+      "country": "KZ",
+      "score": 0.843367
+     },
+     {
+      "name": "Oral",
+      "country": "KZ",
+      "score": 0.831439
+     }
+    ]
+   },
+   {
+    "id": "loo:750269",
+    "suite": "loo",
+    "system": "tfidf",
+    "reason": "other",
+    "query": "Bursa",
+    "gold": "Bursa",
+    "top3": [
+     {
+      "name": "Diyarbakir",
+      "country": "TR",
+      "score": 0.768635
+     },
+     {
+      "name": "Mashhad",
+      "country": "IR",
+      "score": 0.76822
+     },
+     {
+      "name": "Murcia",
+      "country": "ES",
+      "score": 0.765966
+     }
+    ]
+   },
+   {
+    "id": "multihop:M18",
+    "suite": "multihop",
+    "system": "relax",
+    "reason": "coverage_missing",
+    "query": "city with many castles and museums",
+    "top3": [
+     {
+      "name": "Tunis",
+      "country": "TN",
+      "score": 0.269838
+     }
+    ]
+   },
+   {
+    "id": "multihop:M19",
+    "suite": "multihop",
+    "system": "relax",
+    "reason": "coverage_missing",
+    "query": "city with many archaeological sites and museums",
+    "top3": [
+     {
+      "name": "Phra Nakhon Si Ayutthaya",
+      "country": "TH",
+      "score": 0.346265
+     },
+     {
+      "name": "Gyeongju",
+      "country": "KR",
+      "score": 0.305143
+     },
+     {
+      "name": "Plovdiv",
+      "country": "BG",
+      "score": 0.280346
+     }
+    ]
+   }
+  ],
+  "note": "规则归因，只用于报告失败类型占比，不等同于人工逐条判定。"
+ },
+ "tuning": {
+  "bm25": {
+   "grid": [
+    {
+     "k1": 1.2,
+     "b": 0.75,
+     "hidden_mrr": 0.8887,
+     "hidden_recall@10": 0.9621
+    },
+    {
+     "k1": 0.9,
+     "b": 0.75,
+     "hidden_mrr": 0.8887,
+     "hidden_recall@10": 0.9641
+    },
+    {
+     "k1": 1.5,
+     "b": 0.75,
+     "hidden_mrr": 0.8888,
+     "hidden_recall@10": 0.9625
+    },
+    {
+     "k1": 2.0,
+     "b": 0.75,
+     "hidden_mrr": 0.8856,
+     "hidden_recall@10": 0.9621
+    },
+    {
+     "k1": 1.2,
+     "b": 0.5,
+     "hidden_mrr": 0.8977,
+     "hidden_recall@10": 0.9681
+    },
+    {
+     "k1": 1.2,
+     "b": 1.0,
+     "hidden_mrr": 0.8675,
+     "hidden_recall@10": 0.9589
+    }
+   ],
+   "best": {
+    "k1": 1.2,
+    "b": 0.5
+   },
+   "n_validation": 501
+  },
+  "alpha": {
+   "grid": [
+    {
+     "alpha": 0.25,
+     "precision@10": 0.9733,
+     "mrr": 1.0
+    },
+    {
+     "alpha": 0.5,
+     "precision@10": 0.96,
+     "mrr": 1.0
+    },
+    {
+     "alpha": 0.75,
+     "precision@10": 0.9467,
+     "mrr": 1.0
+    },
+    {
+     "alpha": 1.0,
+     "precision@10": 0.9333,
+     "mrr": 1.0
+    }
+   ],
+   "best": {
+    "alpha": 0.25
+   },
+   "n_validation": 15
+  }
+ }
+}

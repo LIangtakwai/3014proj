@@ -1,0 +1,179 @@
+{
+ "total_failures": 8,
+ "counts": {
+  "coverage_missing": 8
+ },
+ "proportions": {
+  "coverage_missing": 1.0
+ },
+ "samples": [
+  {
+   "id": "multihop:M10",
+   "suite": "multihop",
+   "system": "relax",
+   "reason": "coverage_missing",
+   "query": "Turkish city with places of worship, restaurants and museums",
+   "top3": [
+    {
+     "name": "Van",
+     "country": "TR",
+     "score": 0.531495
+    }
+   ]
+  },
+  {
+   "id": "multihop:M11",
+   "suite": "multihop",
+   "system": "relax",
+   "reason": "coverage_missing",
+   "query": "Japanese city with temples, museums and restaurants",
+   "top3": [
+    {
+     "name": "Kanazawa",
+     "country": "JP",
+     "score": 0.350834
+    },
+    {
+     "name": "Niigata",
+     "country": "JP",
+     "score": 0.341463
+    },
+    {
+     "name": "Kumamoto",
+     "country": "JP",
+     "score": 0.337913
+    }
+   ]
+  },
+  {
+   "id": "multihop:M14",
+   "suite": "multihop",
+   "system": "relax",
+   "reason": "coverage_missing",
+   "query": "Brazilian city with beaches, museums and churches",
+   "top3": [
+    {
+     "name": "Maceio",
+     "country": "BR",
+     "score": 0.38502
+    },
+    {
+     "name": "Sao Luis",
+     "country": "BR",
+     "score": 0.455916
+    }
+   ]
+  },
+  {
+   "id": "multihop:M16",
+   "suite": "multihop",
+   "system": "relax",
+   "reason": "coverage_missing",
+   "query": "beach city with museums and at least twenty beaches",
+   "top3": [
+    {
+     "name": "Ras Al Khaimah",
+     "country": "AE",
+     "score": 0.352272
+    },
+    {
+     "name": "Sumgayit",
+     "country": "AZ",
+     "score": 0.311771
+    },
+    {
+     "name": "Maceio",
+     "country": "BR",
+     "score": 0.303898
+    }
+   ]
+  },
+  {
+   "id": "multihop:M17",
+   "suite": "multihop",
+   "system": "relax",
+   "reason": "coverage_missing",
+   "query": "city with many places of worship and museums",
+   "top3": [
+    {
+     "name": "Buraydah",
+     "country": "SA",
+     "score": 0.454776
+    },
+    {
+     "name": "Palembang",
+     "country": "ID",
+     "score": 0.368245
+    },
+    {
+     "name": "Medan",
+     "country": "ID",
+     "score": 0.475183
+    }
+   ]
+  },
+  {
+   "id": "multihop:M18",
+   "suite": "multihop",
+   "system": "relax",
+   "reason": "coverage_missing",
+   "query": "city with many castles and museums",
+   "top3": [
+    {
+     "name": "Tunis",
+     "country": "TN",
+     "score": 0.269838
+    }
+   ]
+  },
+  {
+   "id": "multihop:M19",
+   "suite": "multihop",
+   "system": "relax",
+   "reason": "coverage_missing",
+   "query": "city with many archaeological sites and museums",
+   "top3": [
+    {
+     "name": "Phra Nakhon Si Ayutthaya",
+     "country": "TH",
+     "score": 0.346265
+    },
+    {
+     "name": "Gyeongju",
+     "country": "KR",
+     "score": 0.305143
+    },
+    {
+     "name": "Plovdiv",
+     "country": "BG",
+     "score": 0.280346
+    }
+   ]
+  },
+  {
+   "id": "multihop:M20",
+   "suite": "multihop",
+   "system": "relax",
+   "reason": "coverage_missing",
+   "query": "city with many museums and cafes",
+   "top3": [
+    {
+     "name": "Nagoya",
+     "country": "JP",
+     "score": 0.242324
+    },
+    {
+     "name": "Shanghai",
+     "country": "CN",
+     "score": 0.238805
+    },
+    {
+     "name": "Guangzhou",
+     "country": "CN",
+     "score": 0.219489
+    }
+   ]
+  }
+ ],
+ "note": "规则归因，只用于报告失败类型占比，不等同于人工逐条判定。"
+}

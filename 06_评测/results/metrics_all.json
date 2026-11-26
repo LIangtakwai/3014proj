@@ -1,0 +1,379 @@
+{
+ "meta": {
+  "generated_at": "2026-11-26 15:37:33",
+  "split": "all",
+  "suite": "multihop",
+  "seed": 3014,
+  "k": 10,
+  "samples": 1000,
+  "elapsed_s": 1.092,
+  "corpus": {
+   "n_cities": 996,
+   "n_terms": 277,
+   "vocab_sha256": "4bc442ed2b7f35ee2f699f0b02de618a276fe9e93ea709d4c0185cc0539e4a31",
+   "tfidf_sha256": "723dc3dd003cdfdcf0893098871c91f9543145ac712ca22e167159b88deb1cb8",
+   "counts_sha256": "9f40856e4815a2e87d89f9305b2e9f16a74013e7f4a07c3102b9c0938f96c12b",
+   "params": {
+    "min_df": 5,
+    "idf_formula": "ln((N+1)/(df+1)) + 1",
+    "tf_formula": "1 + ln(count)",
+    "normalization": "L2 row",
+    "tfdf": "(1+ln(count)) * ln(1+df), L2 row",
+    "n_cities": 996,
+    "n_terms": 277
+   }
+  },
+  "counts": {
+   "loo": 0,
+   "profiles": 0,
+   "multihop": 20
+  },
+  "tuned": {
+   "bm25": {
+    "k1": 1.2,
+    "b": 0.5
+   },
+   "alpha": 0.25
+  }
+ },
+ "metrics": {
+  "multihop": {
+   "baseline": {
+    "gold_recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "condition_satisfaction@10": 0.03,
+    "mean_shortfall": 0.0,
+    "n": 20
+   },
+   "chain": {
+    "gold_recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "condition_satisfaction@10": 0.01,
+    "mean_shortfall": 0.0,
+    "n": 20
+   },
+   "narrow": {
+    "gold_recall@10": 0.0,
+    "mrr": 0.0,
+    "ndcg@10": 0.0,
+    "condition_satisfaction@10": 0.1,
+    "mean_shortfall": 9.0,
+    "n": 20
+   },
+   "relax": {
+    "gold_recall@10": 0.6,
+    "mrr": 0.2448,
+    "ndcg@10": 0.3263,
+    "condition_satisfaction@10": 0.565,
+    "mean_shortfall": 4.35,
+    "n": 20
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "suite": "multihop",
+   "system": "chain",
+   "baseline": "baseline",
+   "metric": "gold_hit",
+   "mean_system": 0.0,
+   "mean_baseline": 0.0,
+   "n": 20,
+   "mean_diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "p_value": 1.0,
+   "p_raw": 1.0,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  {
+   "suite": "multihop",
+   "system": "narrow",
+   "baseline": "baseline",
+   "metric": "gold_hit",
+   "mean_system": 0.0,
+   "mean_baseline": 0.0,
+   "n": 20,
+   "mean_diff": 0.0,
+   "ci_low": 0.0,
+   "ci_high": 0.0,
+   "p_value": 1.0,
+   "p_raw": 1.0,
+   "p_holm": 1.0,
+   "significant_0.05": false
+  },
+  {
+   "suite": "multihop",
+   "system": "relax",
+   "baseline": "baseline",
+   "metric": "gold_hit",
+   "mean_system": 0.6,
+   "mean_baseline": 0.0,
+   "n": 20,
+   "mean_diff": 0.6,
+   "ci_low": 0.4,
+   "ci_high": 0.8,
+   "p_value": 0.0,
+   "significant_0.05": true,
+   "p_raw": 0.0,
+   "p_holm": 0.0
+  }
+ ],
+ "failures": {
+  "total_failures": 8,
+  "counts": {
+   "coverage_missing": 8
+  },
+  "proportions": {
+   "coverage_missing": 1.0
+  },
+  "samples": [
+   {
+    "id": "multihop:M10",
+    "suite": "multihop",
+    "system": "relax",
+    "reason": "coverage_missing",
+    "query": "Turkish city with places of worship, restaurants and museums",
+    "top3": [
+     {
+      "name": "Van",
+      "country": "TR",
+      "score": 0.531495
+     }
+    ]
+   },
+   {
+    "id": "multihop:M11",
+    "suite": "multihop",
+    "system": "relax",
+    "reason": "coverage_missing",
+    "query": "Japanese city with temples, museums and restaurants",
+    "top3": [
+     {
+      "name": "Kanazawa",
+      "country": "JP",
+      "score": 0.350834
+     },
+     {
+      "name": "Niigata",
+      "country": "JP",
+      "score": 0.341463
+     },
+     {
+      "name": "Kumamoto",
+      "country": "JP",
+      "score": 0.337913
+     }
+    ]
+   },
+   {
+    "id": "multihop:M14",
+    "suite": "multihop",
+    "system": "relax",
+    "reason": "coverage_missing",
+    "query": "Brazilian city with beaches, museums and churches",
+    "top3": [
+     {
+      "name": "Maceio",
+      "country": "BR",
+      "score": 0.38502
+     },
+     {
+      "name": "Sao Luis",
+      "country": "BR",
+      "score": 0.455916
+     }
+    ]
+   },
+   {
+    "id": "multihop:M16",
+    "suite": "multihop",
+    "system": "relax",
+    "reason": "coverage_missing",
+    "query": "beach city with museums and at least twenty beaches",
+    "top3": [
+     {
+      "name": "Ras Al Khaimah",
+      "country": "AE",
+      "score": 0.352272
+     },
+     {
+      "name": "Sumgayit",
+      "country": "AZ",
+      "score": 0.311771
+     },
+     {
+      "name": "Maceio",
+      "country": "BR",
+      "score": 0.303898
+     }
+    ]
+   },
+   {
+    "id": "multihop:M17",
+    "suite": "multihop",
+    "system": "relax",
+    "reason": "coverage_missing",
+    "query": "city with many places of worship and museums",
+    "top3": [
+     {
+      "name": "Buraydah",
+      "country": "SA",
+      "score": 0.454776
+     },
+     {
+      "name": "Palembang",
+      "country": "ID",
+      "score": 0.368245
+     },
+     {
+      "name": "Medan",
+      "country": "ID",
+      "score": 0.475183
+     }
+    ]
+   },
+   {
+    "id": "multihop:M18",
+    "suite": "multihop",
+    "system": "relax",
+    "reason": "coverage_missing",
+    "query": "city with many castles and museums",
+    "top3": [
+     {
+      "name": "Tunis",
+      "country": "TN",
+      "score": 0.269838
+     }
+    ]
+   },
+   {
+    "id": "multihop:M19",
+    "suite": "multihop",
+    "system": "relax",
+    "reason": "coverage_missing",
+    "query": "city with many archaeological sites and museums",
+    "top3": [
+     {
+      "name": "Phra Nakhon Si Ayutthaya",
+      "country": "TH",
+      "score": 0.346265
+     },
+     {
+      "name": "Gyeongju",
+      "country": "KR",
+      "score": 0.305143
+     },
+     {
+      "name": "Plovdiv",
+      "country": "BG",
+      "score": 0.280346
+     }
+    ]
+   },
+   {
+    "id": "multihop:M20",
+    "suite": "multihop",
+    "system": "relax",
+    "reason": "coverage_missing",
+    "query": "city with many museums and cafes",
+    "top3": [
+     {
+      "name": "Nagoya",
+      "country": "JP",
+      "score": 0.242324
+     },
+     {
+      "name": "Shanghai",
+      "country": "CN",
+      "score": 0.238805
+     },
+     {
+      "name": "Guangzhou",
+      "country": "CN",
+      "score": 0.219489
+     }
+    ]
+   }
+  ],
+  "note": "规则归因，只用于报告失败类型占比，不等同于人工逐条判定。"
+ },
+ "tuning": {
+  "bm25": {
+   "grid": [
+    {
+     "k1": 1.2,
+     "b": 0.75,
+     "hidden_mrr": 0.8887,
+     "hidden_recall@10": 0.9621
+    },
+    {
+     "k1": 0.9,
+     "b": 0.75,
+     "hidden_mrr": 0.8887,
+     "hidden_recall@10": 0.9641
+    },
+    {
+     "k1": 1.5,
+     "b": 0.75,
+     "hidden_mrr": 0.8888,
+     "hidden_recall@10": 0.9625
+    },
+    {
+     "k1": 2.0,
+     "b": 0.75,
+     "hidden_mrr": 0.8856,
+     "hidden_recall@10": 0.9621
+    },
+    {
+     "k1": 1.2,
+     "b": 0.5,
+     "hidden_mrr": 0.8977,
+     "hidden_recall@10": 0.9681
+    },
+    {
+     "k1": 1.2,
+     "b": 1.0,
+     "hidden_mrr": 0.8675,
+     "hidden_recall@10": 0.9589
+    }
+   ],
+   "best": {
+    "k1": 1.2,
+    "b": 0.5
+   },
+   "n_validation": 501
+  },
+  "alpha": {
+   "grid": [
+    {
+     "alpha": 0.25,
+     "precision@10": 0.9733,
+     "mrr": 1.0
+    },
+    {
+     "alpha": 0.5,
+     "precision@10": 0.96,
+     "mrr": 1.0
+    },
+    {
+     "alpha": 0.75,
+     "precision@10": 0.9467,
+     "mrr": 1.0
+    },
+    {
+     "alpha": 1.0,
+     "precision@10": 0.9333,
+     "mrr": 1.0
+    }
+   ],
+   "best": {
+    "alpha": 0.25
+   },
+   "n_validation": 15
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "generated_at": "2026-11-26 15:37:35",
+ "command": "06_评测/evaluate.py --split test",
+ "split": "test",
+ "seed": 3014,
+ "corpus": {
+  "n_cities": 996,
+  "n_terms": 277,
+  "vocab_sha256": "4bc442ed2b7f35ee2f699f0b02de618a276fe9e93ea709d4c0185cc0539e4a31",
+  "tfidf_sha256": "723dc3dd003cdfdcf0893098871c91f9543145ac712ca22e167159b88deb1cb8",
+  "counts_sha256": "9f40856e4815a2e87d89f9305b2e9f16a74013e7f4a07c3102b9c0938f96c12b",
+  "params": {
+   "min_df": 5,
+   "idf_formula": "ln((N+1)/(df+1)) + 1",
+   "tf_formula": "1 + ln(count)",
+   "normalization": "L2 row",
+   "tfdf": "(1+ln(count)) * ln(1+df), L2 row",
+   "n_cities": 996,
+   "n_terms": 277
+  }
+ },
+ "tuned": {
+  "bm25": {
+   "k1": 1.2,
+   "b": 0.5
+  },
+  "alpha": 0.25
+ },
+ "metrics_sha256": "eb92189ffe619190e70081a5b78faa7c9d828e4c38de4ce4f4fbaccd4c2e8634",
+ "files": {
+  "metrics": "/Users/dede/Desktop/3014/3014proj/06_评测/results/metrics_test.json",
+  "per_query": "/Users/dede/Desktop/3014/3014proj/06_评测/results/per_query_test.jsonl",
+  "failures": "/Users/dede/Desktop/3014/3014proj/06_评测/results/failures_test.json",
+  "report": "/Users/dede/Desktop/3014/3014proj/06_评测/results/report_test.md"
+ }
+}

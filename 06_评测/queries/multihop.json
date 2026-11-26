@@ -1,0 +1,347 @@
+[
+ {
+  "id": "M01",
+  "city": "Venice",
+  "query": "Italian city with beaches, art and historic monuments",
+  "hidden": [
+   "natural=beach",
+   "tourism=artwork",
+   "historic=monument"
+  ],
+  "conditions": [
+   "country=IT",
+   "natural=beach>=5"
+  ],
+  "base_terms": [
+   "tourism=museum",
+   "tourism=artwork",
+   "historic=monument"
+  ]
+ },
+ {
+  "id": "M02",
+  "city": "Naples",
+  "query": "Italian city with restaurants, museums and a castle",
+  "hidden": [
+   "amenity=restaurant",
+   "tourism=museum",
+   "historic=castle"
+  ],
+  "conditions": [
+   "country=IT",
+   "amenity=restaurant>=100"
+  ],
+  "base_terms": [
+   "tourism=museum",
+   "historic=castle",
+   "amenity=restaurant"
+  ]
+ },
+ {
+  "id": "M03",
+  "city": "Barcelona",
+  "query": "Spanish city with beaches, museums and a castle",
+  "hidden": [
+   "natural=beach",
+   "tourism=museum",
+   "historic=castle"
+  ],
+  "conditions": [
+   "country=ES",
+   "natural=beach>=5"
+  ],
+  "base_terms": [
+   "tourism=museum",
+   "historic=castle",
+   "natural=beach"
+  ]
+ },
+ {
+  "id": "M04",
+  "city": "Lisbon",
+  "query": "Portuguese city with a castle, museums and beaches",
+  "hidden": [
+   "historic=castle",
+   "tourism=museum",
+   "natural=beach"
+  ],
+  "conditions": [
+   "country=PT",
+   "historic=castle>=10"
+  ],
+  "base_terms": [
+   "historic=castle",
+   "tourism=museum",
+   "natural=beach"
+  ]
+ },
+ {
+  "id": "M05",
+  "city": "Vienna",
+  "query": "Austrian city with museums, a castle and restaurants",
+  "hidden": [
+   "tourism=museum",
+   "historic=castle",
+   "amenity=restaurant"
+  ],
+  "conditions": [
+   "country=AT",
+   "tourism=museum>=20"
+  ],
+  "base_terms": [
+   "tourism=museum",
+   "historic=castle",
+   "amenity=restaurant"
+  ]
+ },
+ {
+  "id": "M06",
+  "city": "Prague",
+  "query": "Czech city with a castle, museums and restaurants",
+  "hidden": [
+   "historic=castle",
+   "tourism=museum",
+   "amenity=restaurant"
+  ],
+  "conditions": [
+   "country=CZ",
+   "historic=castle>=10"
+  ],
+  "base_terms": [
+   "historic=castle",
+   "tourism=museum",
+   "amenity=restaurant"
+  ]
+ },
+ {
+  "id": "M07",
+  "city": "Amsterdam",
+  "query": "Dutch city with museums and historic monuments",
+  "hidden": [
+   "tourism=museum",
+   "amenity=restaurant",
+   "historic=monument"
+  ],
+  "conditions": [
+   "country=NL",
+   "tourism=museum>=10"
+  ],
+  "base_terms": [
+   "tourism=museum",
+   "historic=monument",
+   "amenity=restaurant"
+  ]
+ },
+ {
+  "id": "M08",
+  "city": "Copenhagen",
+  "query": "Danish city with archaeology, museums and restaurants",
+  "hidden": [
+   "historic=archaeological_site",
+   "tourism=museum",
+   "amenity=restaurant"
+  ],
+  "conditions": [
+   "country=DK",
+   "historic=archaeological_site>=20"
+  ],
+  "base_terms": [
+   "historic=archaeological_site",
+   "tourism=museum",
+   "amenity=restaurant"
+  ]
+ },
+ {
+  "id": "M09",
+  "city": "Athens",
+  "query": "Greek city with archaeology, churches and museums",
+  "hidden": [
+   "historic=archaeological_site",
+   "amenity=place_of_worship",
+   "tourism=museum"
+  ],
+  "conditions": [
+   "country=GR",
+   "historic=archaeological_site>=20"
+  ],
+  "base_terms": [
+   "historic=archaeological_site",
+   "amenity=place_of_worship",
+   "tourism=museum"
+  ]
+ },
+ {
+  "id": "M10",
+  "city": "Istanbul",
+  "query": "Turkish city with places of worship, restaurants and museums",
+  "hidden": [
+   "amenity=place_of_worship",
+   "amenity=restaurant",
+   "tourism=museum"
+  ],
+  "conditions": [
+   "country=TR",
+   "amenity=place_of_worship>=100"
+  ],
+  "base_terms": [
+   "amenity=place_of_worship",
+   "amenity=restaurant",
+   "tourism=museum"
+  ]
+ },
+ {
+  "id": "M11",
+  "city": "Kyoto",
+  "query": "Japanese city with temples, museums and restaurants",
+  "hidden": [
+   "amenity=place_of_worship",
+   "tourism=museum",
+   "amenity=restaurant"
+  ],
+  "conditions": [
+   "country=JP",
+   "amenity=place_of_worship>=100"
+  ],
+  "base_terms": [
+   "amenity=place_of_worship",
+   "tourism=museum",
+   "amenity=restaurant"
+  ]
+ },
+ {
+  "id": "M12",
+  "city": "Seoul",
+  "query": "Korean city with restaurants, museums and places of worship",
+  "hidden": [
+   "amenity=restaurant",
+   "tourism=museum",
+   "amenity=place_of_worship"
+  ],
+  "conditions": [
+   "country=KR",
+   "amenity=restaurant>=1000"
+  ],
+  "base_terms": [
+   "amenity=restaurant",
+   "tourism=museum",
+   "amenity=place_of_worship"
+  ]
+ },
+ {
+  "id": "M13",
+  "city": "Mexico City",
+  "query": "Mexican city with museums, markets and restaurants",
+  "hidden": [
+   "tourism=museum",
+   "amenity=marketplace",
+   "amenity=restaurant"
+  ],
+  "conditions": [
+   "country=MX",
+   "tourism=museum>=20"
+  ],
+  "base_terms": [
+   "tourism=museum",
+   "amenity=marketplace",
+   "amenity=restaurant"
+  ]
+ },
+ {
+  "id": "M14",
+  "city": "Rio de Janeiro",
+  "query": "Brazilian city with beaches, museums and churches",
+  "hidden": [
+   "natural=beach",
+   "tourism=museum",
+   "amenity=place_of_worship"
+  ],
+  "conditions": [
+   "country=BR",
+   "natural=beach>=10"
+  ],
+  "base_terms": [
+   "natural=beach",
+   "tourism=museum",
+   "amenity=place_of_worship"
+  ]
+ },
+ {
+  "id": "M15",
+  "city": "Edinburgh",
+  "query": "British city with beaches, a castle and museums",
+  "hidden": [
+   "natural=beach",
+   "historic=castle",
+   "tourism=museum"
+  ],
+  "conditions": [
+   "country=GB",
+   "natural=beach>=5"
+  ],
+  "base_terms": [
+   "natural=beach",
+   "historic=castle",
+   "tourism=museum"
+  ]
+ },
+ {
+  "id": "M16",
+  "city": "Rio de Janeiro",
+  "query": "beach city with museums and at least twenty beaches",
+  "base_terms": [
+   "natural=beach",
+   "tourism=museum"
+  ],
+  "conditions": [
+   "natural=beach>=20"
+  ]
+ },
+ {
+  "id": "M17",
+  "city": "Kyoto",
+  "query": "city with many places of worship and museums",
+  "base_terms": [
+   "amenity=place_of_worship",
+   "tourism=museum"
+  ],
+  "conditions": [
+   "amenity=place_of_worship>=500"
+  ]
+ },
+ {
+  "id": "M18",
+  "city": "Prague",
+  "query": "city with many castles and museums",
+  "base_terms": [
+   "historic=castle",
+   "tourism=museum"
+  ],
+  "conditions": [
+   "historic=castle>=50"
+  ]
+ },
+ {
+  "id": "M19",
+  "city": "Athens",
+  "query": "city with many archaeological sites and museums",
+  "base_terms": [
+   "historic=archaeological_site",
+   "tourism=museum"
+  ],
+  "conditions": [
+   "historic=archaeological_site>=50"
+  ]
+ },
+ {
+  "id": "M20",
+  "city": "Vienna",
+  "query": "city with many museums and cafes",
+  "base_terms": [
+   "tourism=museum",
+   "amenity=cafe"
+  ],
+  "conditions": [
+   "tourism=museum>=100"
+  ]
+ }
+]

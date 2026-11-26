@@ -1740,3 +1740,147 @@
 {"ts": "2026-11-12 11:20:53", "city": "Jalalabad", "id": "1139715", "status": 200, "endpoint": "maps.mail.ru", "bytes": 27845, "saved": 10581, "pois": 209, "sec": 28.8}
 {"ts": "2026-11-12 11:21:19", "city": "Deir ez-Zor", "id": "170794", "status": 200, "endpoint": "maps.mail.ru", "bytes": 20554, "saved": 6064, "pois": 120, "sec": 23.5}
 {"ts": "2026-11-12 11:24:22", "city": "Uvira", "id": "204405", "status": 0, "error": "overpass.kumi.systems: TimeoutError"}
+{"ts": "2026-11-12 16:58:50", "city": "Wellington", "id": "2179537", "status": 200, "endpoint": "overpass-api.de", "bytes": 701535, "saved": 165445, "pois": 3548, "sec": 43.1}
+{"ts": "2026-11-12 16:59:38", "city": "Christchurch", "id": "2192362", "status": 200, "endpoint": "overpass-api.de", "bytes": 1383607, "saved": 370031, "pois": 8023, "sec": 45.6}
+{"ts": "2026-11-12 17:00:24", "city": "Honolulu", "id": "5856195", "status": 200, "endpoint": "overpass-api.de", "bytes": 658614, "saved": 100108, "pois": 2079, "sec": 44.8}
+{"ts": "2026-11-12 17:01:28", "city": "Kinshasa", "id": "2314302", "status": 200, "endpoint": "overpass-api.de", "bytes": 851509, "saved": 167238, "pois": 3305, "sec": 57.6}
+{"ts": "2026-11-12 17:04:49", "city": "Moscow", "id": "524901", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 17:06:47", "city": "Dhaka", "id": "1185241", "status": 200, "endpoint": "overpass-api.de", "bytes": 1548755, "saved": 407543, "pois": 8251, "sec": 116.1}
+{"ts": "2026-11-12 17:09:58", "city": "London", "id": "2643743", "status": 200, "endpoint": "maps.mail.ru", "bytes": 18646441, "saved": 3174791, "pois": 67819, "sec": 56.5}
+{"ts": "2026-11-12 17:10:46", "city": "Tehran", "id": "112931", "status": 200, "endpoint": "maps.mail.ru", "bytes": 2192864, "saved": 609510, "pois": 13066, "sec": 43.8}
+{"ts": "2026-11-12 17:13:13", "city": "Riyadh", "id": "108410", "status": 200, "endpoint": "maps.mail.ru", "bytes": 533338, "saved": 153633, "pois": 3082, "sec": 23.9}
+{"ts": "2026-11-12 17:13:39", "city": "Addis Ababa", "id": "344979", "status": 200, "endpoint": "maps.mail.ru", "bytes": 634205, "saved": 166800, "pois": 3455, "sec": 19.9}
+{"ts": "2026-11-12 17:15:15", "city": "Hyderabad", "id": "1269843", "status": 200, "endpoint": "maps.mail.ru", "bytes": 1041581, "saved": 313293, "pois": 6543, "sec": 36.5}
+{"ts": "2026-11-12 17:18:23", "city": "Kyiv", "id": "703448", "status": 200, "endpoint": "maps.mail.ru", "bytes": 3155942, "saved": 544649, "pois": 11577, "sec": 52.6}
+{"ts": "2026-11-12 17:19:22", "city": "Dar es Salaam", "id": "160263", "status": 200, "endpoint": "overpass-api.de", "bytes": 2240050, "saved": 474037, "pois": 9926, "sec": 57.6}
+{"ts": "2026-11-12 17:20:07", "city": "Abuja", "id": "2352778", "status": 200, "endpoint": "overpass-api.de", "bytes": 99740, "saved": 23232, "pois": 479, "sec": 38.6}
+{"ts": "2026-11-12 17:22:40", "city": "Saint Petersburg", "id": "498817", "status": 200, "endpoint": "overpass-api.de", "bytes": 5775701, "saved": 871018, "pois": 18735, "sec": 151.3}
+{"ts": "2026-11-12 17:23:21", "city": "Kano", "id": "2335204", "status": 200, "endpoint": "overpass-api.de", "bytes": 85673, "saved": 17508, "pois": 347, "sec": 38.5}
+{"ts": "2026-11-12 17:25:47", "city": "Baku", "id": "587084", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 17:26:34", "city": "Kolkata", "id": "1275004", "status": 200, "endpoint": "overpass-api.de", "bytes": 543526, "saved": 141731, "pois": 2978, "sec": 44.4}
+{"ts": "2026-11-12 17:27:19", "city": "Indore", "id": "1269743", "status": 200, "endpoint": "overpass-api.de", "bytes": 311117, "saved": 53083, "pois": 1145, "sec": 43.1}
+{"ts": "2026-11-12 17:28:10", "city": "Callao", "id": "3946083", "status": 200, "endpoint": "overpass-api.de", "bytes": 2363632, "saved": 580689, "pois": 12447, "sec": 49.0}
+{"ts": "2026-11-12 17:28:56", "city": "Iztapalapa", "id": "3526683", "status": 200, "endpoint": "overpass-api.de", "bytes": 2394507, "saved": 636465, "pois": 13455, "sec": 43.9}
+{"ts": "2026-11-12 17:29:38", "city": "Mombasa", "id": "186301", "status": 200, "endpoint": "overpass-api.de", "bytes": 106837, "saved": 29754, "pois": 613, "sec": 39.8}
+{"ts": "2026-11-12 17:30:13", "city": "Srinagar", "id": "1255634", "status": 200, "endpoint": "overpass-api.de", "bytes": 257377, "saved": 81680, "pois": 1669, "sec": 29.3}
+{"ts": "2026-11-12 17:31:05", "city": "Barranquilla", "id": "3689147", "status": 200, "endpoint": "overpass-api.de", "bytes": 342312, "saved": 82049, "pois": 1753, "sec": 50.3}
+{"ts": "2026-11-12 17:32:05", "city": "Islamabad", "id": "1176615", "status": 200, "endpoint": "overpass-api.de", "bytes": 522044, "saved": 83753, "pois": 1715, "sec": 54.1}
+{"ts": "2026-11-12 17:32:53", "city": "Shymkent", "id": "1518980", "status": 200, "endpoint": "overpass-api.de", "bytes": 139606, "saved": 34262, "pois": 724, "sec": 46.0}
+{"ts": "2026-11-12 17:33:42", "city": "Voronezh", "id": "472045", "status": 200, "endpoint": "overpass-api.de", "bytes": 728733, "saved": 156311, "pois": 3337, "sec": 47.3}
+{"ts": "2026-11-12 17:34:28", "city": "Sokoto", "id": "2322911", "status": 200, "endpoint": "overpass-api.de", "bytes": 5568, "saved": 1535, "pois": 32, "sec": 43.2}
+{"ts": "2026-11-12 17:35:23", "city": "Onitsha", "id": "2326016", "status": 200, "endpoint": "overpass-api.de", "bytes": 8824, "saved": 2627, "pois": 55, "sec": 53.4}
+{"ts": "2026-11-12 17:39:32", "city": "Taiz", "id": "70225", "status": 200, "endpoint": "overpass.kumi.systems", "bytes": 30633, "saved": 7060, "pois": 144, "sec": 114.7}
+{"ts": "2026-11-12 17:40:28", "city": "Eskisehir", "id": "315202", "status": 200, "endpoint": "overpass-api.de", "bytes": 198579, "saved": 59669, "pois": 1272, "sec": 54.8}
+{"ts": "2026-11-12 17:41:15", "city": "Sao Luis", "id": "3388368", "status": 200, "endpoint": "overpass-api.de", "bytes": 769552, "saved": 134545, "pois": 2923, "sec": 44.5}
+{"ts": "2026-11-12 17:41:57", "city": "Bannu", "id": "1183460", "status": 200, "endpoint": "overpass-api.de", "bytes": 6672, "saved": 1925, "pois": 39, "sec": 39.9}
+{"ts": "2026-11-12 17:44:37", "city": "Bobo-Dioulasso", "id": "2362344", "status": 200, "endpoint": "maps.mail.ru", "bytes": 61336, "saved": 19443, "pois": 401, "sec": 26.0}
+{"ts": "2026-11-12 17:45:03", "city": "Blantyre", "id": "931755", "status": 200, "endpoint": "maps.mail.ru", "bytes": 71803, "saved": 24377, "pois": 510, "sec": 21.3}
+{"ts": "2026-11-12 17:46:08", "city": "Donetsk", "id": "709717", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 17:47:58", "city": "Juba", "id": "373303", "status": 200, "endpoint": "overpass.kumi.systems", "bytes": 67869, "saved": 22826, "pois": 467, "sec": 108.0}
+{"ts": "2026-11-12 17:52:35", "city": "Krasnodar", "id": "542420", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 17:53:45", "city": "Guarulhos", "id": "3461786", "status": 200, "endpoint": "overpass-api.de", "bytes": 1626277, "saved": 341236, "pois": 7398, "sec": 63.7}
+{"ts": "2026-11-12 17:54:39", "city": "Natal", "id": "3394023", "status": 200, "endpoint": "overpass-api.de", "bytes": 267581, "saved": 76637, "pois": 1650, "sec": 47.4}
+{"ts": "2026-11-12 17:55:27", "city": "Abobo", "id": "2293521", "status": 200, "endpoint": "overpass-api.de", "bytes": 1522867, "saved": 502449, "pois": 10648, "sec": 46.4}
+{"ts": "2026-11-12 17:56:12", "city": "Bissau", "id": "2374775", "status": 200, "endpoint": "overpass-api.de", "bytes": 24544, "saved": 8213, "pois": 171, "sec": 42.3}
+{"ts": "2026-11-12 17:56:49", "city": "Sulaymaniyah", "id": "98463", "status": 200, "endpoint": "overpass-api.de", "bytes": 629314, "saved": 123676, "pois": 2583, "sec": 35.6}
+{"ts": "2026-11-12 17:57:35", "city": "Samarinda", "id": "1629001", "status": 200, "endpoint": "overpass-api.de", "bytes": 272200, "saved": 60823, "pois": 1217, "sec": 43.8}
+{"ts": "2026-11-12 18:02:13", "city": "Jepara", "id": "1642548", "status": 200, "endpoint": "maps.mail.ru", "bytes": 68404, "saved": 19138, "pois": 365, "sec": 21.1}
+{"ts": "2026-11-12 18:02:46", "city": "Tirana", "id": "3183875", "status": 200, "endpoint": "maps.mail.ru", "bytes": 749032, "saved": 182981, "pois": 3957, "sec": 29.3}
+{"ts": "2026-11-12 18:03:00", "city": "San Juan", "id": "4568127", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 18:03:55", "city": "Joao Pessoa", "id": "3397277", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 18:05:58", "city": "San Pedro Sula", "id": "3601782", "status": 0, "error": "overpass.kumi.systems: TimeoutError"}
+{"ts": "2026-11-12 18:07:01", "city": "Niigata", "id": "1855431", "status": 200, "endpoint": "overpass-api.de", "bytes": 370227, "saved": 119093, "pois": 2486, "sec": 46.0}
+{"ts": "2026-11-12 18:07:52", "city": "Aba", "id": "2353151", "status": 200, "endpoint": "overpass-api.de", "bytes": 6158, "saved": 1701, "pois": 33, "sec": 48.1}
+{"ts": "2026-11-12 18:08:42", "city": "Windhoek", "id": "3352136", "status": 200, "endpoint": "overpass-api.de", "bytes": 170814, "saved": 35549, "pois": 737, "sec": 48.0}
+{"ts": "2026-11-12 18:09:47", "city": "Birmingham", "id": "2655603", "status": 200, "endpoint": "overpass-api.de", "bytes": 7594160, "saved": 2001171, "pois": 43974, "sec": 63.7}
+{"ts": "2026-11-12 18:10:37", "city": "Ibb", "id": "74477", "status": 200, "endpoint": "overpass-api.de", "bytes": 30402, "saved": 7229, "pois": 149, "sec": 43.2}
+{"ts": "2026-11-12 18:11:17", "city": "Malatya", "id": "304922", "status": 200, "endpoint": "overpass-api.de", "bytes": 69969, "saved": 22985, "pois": 473, "sec": 38.7}
+{"ts": "2026-11-12 18:12:22", "city": "Winnipeg", "id": "6183235", "status": 200, "endpoint": "overpass-api.de", "bytes": 744106, "saved": 132694, "pois": 2793, "sec": 62.7}
+{"ts": "2026-11-12 18:13:06", "city": "Andijon", "id": "1514588", "status": 200, "endpoint": "overpass-api.de", "bytes": 82395, "saved": 18173, "pois": 378, "sec": 38.4}
+{"ts": "2026-11-12 18:14:04", "city": "Kumamoto", "id": "1858421", "status": 200, "endpoint": "overpass-api.de", "bytes": 269621, "saved": 69771, "pois": 1452, "sec": 55.4}
+{"ts": "2026-11-12 18:14:40", "city": "Maseru", "id": "932505", "status": 200, "endpoint": "overpass-api.de", "bytes": 99696, "saved": 17812, "pois": 377, "sec": 34.0}
+{"ts": "2026-11-12 18:15:36", "city": "Zaporizhzhya", "id": "687700", "status": 200, "endpoint": "overpass-api.de", "bytes": 246832, "saved": 48956, "pois": 1041, "sec": 50.0}
+{"ts": "2026-11-12 18:18:22", "city": "Beira", "id": "1052373", "status": 200, "endpoint": "maps.mail.ru", "bytes": 21484, "saved": 7090, "pois": 146, "sec": 30.5}
+{"ts": "2026-11-12 18:18:47", "city": "Zaria", "id": "2317765", "status": 200, "endpoint": "maps.mail.ru", "bytes": 4866, "saved": 1506, "pois": 30, "sec": 21.0}
+{"ts": "2026-11-12 18:19:02", "city": "Sargodha", "id": "1166000", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 18:20:03", "city": "Cuenca", "id": "3658666", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 18:22:05", "city": "Barnaul", "id": "1510853", "status": 0, "error": "overpass.kumi.systems: TimeoutError"}
+{"ts": "2026-11-12 18:23:11", "city": "Rosario", "id": "3838583", "status": 200, "endpoint": "overpass-api.de", "bytes": 500658, "saved": 101379, "pois": 2168, "sec": 46.7}
+{"ts": "2026-11-12 18:23:58", "city": "Kermanshah", "id": "128226", "status": 200, "endpoint": "overpass-api.de", "bytes": 119109, "saved": 32155, "pois": 688, "sec": 44.4}
+{"ts": "2026-11-12 18:24:54", "city": "Chiclayo", "id": "3698350", "status": 200, "endpoint": "overpass-api.de", "bytes": 173310, "saved": 60535, "pois": 1334, "sec": 53.9}
+{"ts": "2026-11-12 18:25:41", "city": "Antipolo", "id": "1730501", "status": 200, "endpoint": "overpass-api.de", "bytes": 1479474, "saved": 298221, "pois": 6190, "sec": 44.8}
+{"ts": "2026-11-12 18:26:30", "city": "Gothenburg", "id": "2711537", "status": 200, "endpoint": "overpass-api.de", "bytes": 1336335, "saved": 243428, "pois": 4961, "sec": 43.1}
+{"ts": "2026-11-12 18:27:27", "city": "Huambo", "id": "3348313", "status": 200, "endpoint": "overpass-api.de", "bytes": 15841, "saved": 4655, "pois": 96, "sec": 54.9}
+{"ts": "2026-11-12 18:30:13", "city": "Samarkand", "id": "1216265", "status": 200, "endpoint": "maps.mail.ru", "bytes": 272859, "saved": 63032, "pois": 1311, "sec": 31.6}
+{"ts": "2026-11-12 18:30:50", "city": "Soshanguve", "id": "954013", "status": 200, "endpoint": "overpass-api.de", "bytes": 13576, "saved": 4708, "pois": 99, "sec": 35.3}
+{"ts": "2026-11-12 18:31:46", "city": "Bucaramanga", "id": "3688465", "status": 200, "endpoint": "overpass-api.de", "bytes": 220794, "saved": 67874, "pois": 1453, "sec": 53.4}
+{"ts": "2026-11-12 18:32:25", "city": "Malacca", "id": "1734759", "status": 200, "endpoint": "overpass-api.de", "bytes": 488448, "saved": 127461, "pois": 2596, "sec": 37.5}
+{"ts": "2026-11-12 18:35:38", "city": "Nha Trang", "id": "1572151", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 18:35:43", "city": "Kerman", "id": "128234", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 18:39:16", "city": "Viana", "id": "2236500", "status": 0, "error": "overpass.kumi.systems: TimeoutError"}
+{"ts": "2026-11-12 18:40:21", "city": "Tanta", "id": "347497", "status": 200, "endpoint": "overpass-api.de", "bytes": 11434, "saved": 2400, "pois": 49, "sec": 40.7}
+{"ts": "2026-11-12 18:41:05", "city": "Herat", "id": "1140026", "status": 200, "endpoint": "overpass-api.de", "bytes": 27506, "saved": 8938, "pois": 169, "sec": 41.5}
+{"ts": "2026-11-12 18:41:59", "city": "Arifwala", "id": "1184370", "status": 200, "endpoint": "overpass-api.de", "bytes": 2015, "saved": 699, "pois": 14, "sec": 51.9}
+{"ts": "2026-11-12 18:42:42", "city": "Irbid", "id": "248946", "status": 200, "endpoint": "overpass-api.de", "bytes": 111879, "saved": 36098, "pois": 745, "sec": 41.2}
+{"ts": "2026-11-12 18:45:26", "city": "Pasig City", "id": "7290466", "status": 200, "endpoint": "maps.mail.ru", "bytes": 3094930, "saved": 604140, "pois": 12567, "sec": 34.4}
+{"ts": "2026-11-12 18:46:21", "city": "Bloemfontein", "id": "1018725", "status": 200, "endpoint": "overpass-api.de", "bytes": 69227, "saved": 16296, "pois": 351, "sec": 52.5}
+{"ts": "2026-11-12 18:47:09", "city": "Santiago de Cuba", "id": "3536729", "status": 200, "endpoint": "overpass-api.de", "bytes": 238280, "saved": 61917, "pois": 1288, "sec": 46.3}
+{"ts": "2026-11-12 18:47:53", "city": "Kampung Baru Subang", "id": "1771023", "status": 200, "endpoint": "overpass-api.de", "bytes": 383230, "saved": 94906, "pois": 1948, "sec": 42.0}
+{"ts": "2026-11-12 18:48:37", "city": "Ar Raqqah", "id": "172955", "status": 200, "endpoint": "overpass-api.de", "bytes": 32364, "saved": 11029, "pois": 223, "sec": 41.8}
+{"ts": "2026-11-12 18:49:44", "city": "Porto-Novo", "id": "2392087", "status": 200, "endpoint": "overpass-api.de", "bytes": 119906, "saved": 41585, "pois": 816, "sec": 64.8}
+{"ts": "2026-11-12 18:50:29", "city": "Hamadan", "id": "132144", "status": 200, "endpoint": "overpass-api.de", "bytes": 83400, "saved": 24764, "pois": 519, "sec": 43.0}
+{"ts": "2026-11-12 18:51:17", "city": "Kolwezi", "id": "922773", "status": 200, "endpoint": "overpass-api.de", "bytes": 11874, "saved": 3969, "pois": 80, "sec": 40.8}
+{"ts": "2026-11-12 18:54:36", "city": "Mazar-e Sharif", "id": "1133616", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 18:55:15", "city": "Kandahar", "id": "1138336", "status": 200, "endpoint": "overpass-api.de", "bytes": 70734, "saved": 29444, "pois": 568, "sec": 36.6}
+{"ts": "2026-11-12 18:55:58", "city": "Salta", "id": "3838233", "status": 200, "endpoint": "overpass-api.de", "bytes": 218983, "saved": 65800, "pois": 1418, "sec": 40.9}
+{"ts": "2026-11-12 18:58:18", "city": "Al Fayyum", "id": "361320", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 18:59:03", "city": "Maianga", "id": "2239888", "status": 200, "endpoint": "overpass-api.de", "bytes": 255048, "saved": 58979, "pois": 1242, "sec": 42.2}
+{"ts": "2026-11-12 18:59:57", "city": "Namp'o", "id": "1873757", "status": 200, "endpoint": "overpass-api.de", "bytes": 56337, "saved": 18524, "pois": 400, "sec": 52.3}
+{"ts": "2026-11-12 19:00:45", "city": "Cotonou", "id": "2394819", "status": 200, "endpoint": "overpass-api.de", "bytes": 147992, "saved": 47191, "pois": 974, "sec": 46.5}
+{"ts": "2026-11-12 19:01:42", "city": "Nam GJinh", "id": "1573517", "status": 200, "endpoint": "overpass-api.de", "bytes": 40583, "saved": 11808, "pois": 234, "sec": 54.9}
+{"ts": "2026-11-12 19:02:40", "city": "Paramaribo", "id": "3383330", "status": 200, "endpoint": "overpass-api.de", "bytes": 216998, "saved": 48968, "pois": 1022, "sec": 55.5}
+{"ts": "2026-11-12 19:03:27", "city": "Kitwe", "id": "911148", "status": 200, "endpoint": "overpass-api.de", "bytes": 20867, "saved": 5090, "pois": 106, "sec": 45.0}
+{"ts": "2026-11-12 19:04:16", "city": "Korhogo", "id": "2286304", "status": 200, "endpoint": "overpass-api.de", "bytes": 83305, "saved": 23761, "pois": 478, "sec": 47.1}
+{"ts": "2026-11-12 19:04:55", "city": "Mawlamyine", "id": "1308465", "status": 200, "endpoint": "overpass-api.de", "bytes": 275236, "saved": 50374, "pois": 979, "sec": 33.0}
+{"ts": "2026-11-12 19:05:38", "city": "Golfe", "id": "2591953", "status": 200, "endpoint": "overpass-api.de", "bytes": 241129, "saved": 57955, "pois": 1219, "sec": 36.6}
+{"ts": "2026-11-12 19:07:20", "city": "Calumbo", "id": "2242906", "status": 200, "endpoint": "overpass.kumi.systems", "bytes": 5791, "saved": 1482, "pois": 30, "sec": 82.4}
+{"ts": "2026-11-12 19:07:57", "city": "Manizales", "id": "3675443", "status": 200, "endpoint": "overpass-api.de", "bytes": 132158, "saved": 41051, "pois": 869, "sec": 34.4}
+{"ts": "2026-11-12 19:09:00", "city": "Sham Shui Po", "id": "1818953", "status": 200, "endpoint": "overpass-api.de", "bytes": 3278222, "saved": 456400, "pois": 9494, "sec": 60.8}
+{"ts": "2026-11-12 19:12:02", "city": "Bimbo", "id": "2388873", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 19:12:49", "city": "Carrefour", "id": "6201369", "status": 200, "endpoint": "overpass-api.de", "bytes": 145032, "saved": 28502, "pois": 568, "sec": 45.6}
+{"ts": "2026-11-12 19:13:57", "city": "Taoyuan", "id": "6696918", "status": 200, "endpoint": "overpass-api.de", "bytes": 1503187, "saved": 261352, "pois": 5295, "sec": 61.8}
+{"ts": "2026-11-12 19:14:50", "city": "Nazret", "id": "330186", "status": 200, "endpoint": "overpass-api.de", "bytes": 31524, "saved": 9425, "pois": 195, "sec": 50.5}
+{"ts": "2026-11-12 19:19:07", "city": "Buenaventura", "id": "3688452", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 19:19:11", "city": "Minya", "id": "360686", "status": 0, "error": "overpass.osm.ch: 返回 0 条"}
+{"ts": "2026-11-12 19:19:14", "city": "Lichinga", "id": "1043893", "status": 0, "error": "overpass.osm.ch: 返回 0 条"}
+{"ts": "2026-11-12 19:19:18", "city": "Tai Po", "id": "1818673", "status": 0, "error": "overpass.osm.ch: 返回 0 条"}
+{"ts": "2026-11-12 19:22:36", "city": "Uvira", "id": "204405", "status": 0, "error": "overpass.kumi.systems: TimeoutError"}
+{"ts": "2026-11-12 19:24:53", "city": "Moscow", "id": "524901", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 19:25:42", "city": "Baku", "id": "587084", "status": 200, "endpoint": "overpass-api.de", "bytes": 941692, "saved": 242941, "pois": 5189, "sec": 47.4}
+{"ts": "2026-11-12 19:26:23", "city": "Donetsk", "id": "709717", "status": 200, "endpoint": "overpass-api.de", "bytes": 282727, "saved": 57421, "pois": 1232, "sec": 39.2}
+{"ts": "2026-11-12 19:27:13", "city": "Krasnodar", "id": "542420", "status": 200, "endpoint": "overpass-api.de", "bytes": 858080, "saved": 130130, "pois": 2724, "sec": 43.4}
+{"ts": "2026-11-12 19:28:07", "city": "San Juan", "id": "4568127", "status": 200, "endpoint": "overpass-api.de", "bytes": 640383, "saved": 137997, "pois": 2909, "sec": 48.2}
+{"ts": "2026-11-12 19:28:55", "city": "Joao Pessoa", "id": "3397277", "status": 200, "endpoint": "overpass-api.de", "bytes": 238126, "saved": 62624, "pois": 1334, "sec": 45.4}
+{"ts": "2026-11-12 19:29:32", "city": "San Pedro Sula", "id": "3601782", "status": 200, "endpoint": "overpass-api.de", "bytes": 131617, "saved": 36594, "pois": 777, "sec": 35.7}
+{"ts": "2026-11-12 19:30:20", "city": "Sargodha", "id": "1166000", "status": 200, "endpoint": "overpass-api.de", "bytes": 21327, "saved": 6830, "pois": 135, "sec": 42.0}
+{"ts": "2026-11-12 19:33:54", "city": "Cuenca", "id": "3658666", "status": 200, "endpoint": "maps.mail.ru", "bytes": 608855, "saved": 167601, "pois": 3527, "sec": 23.9}
+{"ts": "2026-11-12 19:34:11", "city": "Barnaul", "id": "1510853", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 19:34:57", "city": "Nha Trang", "id": "1572151", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 19:37:01", "city": "Kerman", "id": "128234", "status": 0, "error": "overpass.kumi.systems: TimeoutError"}
+{"ts": "2026-11-12 19:38:08", "city": "Viana", "id": "2236500", "status": 0, "error": "overpass-api.de: HTTP 502"}
+{"ts": "2026-11-12 19:38:56", "city": "Mazar-e Sharif", "id": "1133616", "status": 200, "endpoint": "overpass-api.de", "bytes": 21768, "saved": 7052, "pois": 141, "sec": 45.5}
+{"ts": "2026-11-12 19:39:39", "city": "Al Fayyum", "id": "361320", "status": 200, "endpoint": "overpass-api.de", "bytes": 14274, "saved": 5274, "pois": 114, "sec": 41.4}
+{"ts": "2026-11-12 19:45:12", "city": "Bimbo", "id": "2388873", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 19:46:07", "city": "Buenaventura", "id": "3688452", "status": 0, "error": "maps.mail.ru: HTTP 504"}
+{"ts": "2026-11-12 19:46:49", "city": "Minya", "id": "360686", "status": 200, "endpoint": "overpass-api.de", "bytes": 23231, "saved": 6513, "pois": 132, "sec": 39.4}
+{"ts": "2026-11-12 19:47:03", "city": "Lichinga", "id": "1043893", "status": 0, "error": "overpass.osm.ch: 返回 0 条"}
+{"ts": "2026-11-12 19:47:43", "city": "Tai Po", "id": "1818673", "status": 200, "endpoint": "overpass-api.de", "bytes": 949053, "saved": 162612, "pois": 3337, "sec": 38.3}
+{"ts": "2026-11-12 19:48:38", "city": "Uvira", "id": "204405", "status": 200, "endpoint": "overpass-api.de", "bytes": 5887, "saved": 2032, "pois": 44, "sec": 49.0}
+{"ts": "2026-11-12 19:51:45", "city": "Moscow", "id": "524901", "status": 0, "error": "overpass.kumi.systems: TimeoutError"}
+{"ts": "2026-11-12 19:53:19", "city": "Barnaul", "id": "1510853", "status": 200, "endpoint": "maps.mail.ru", "bytes": 265420, "saved": 52586, "pois": 1145, "sec": 25.3}
+{"ts": "2026-11-12 19:55:44", "city": "Nha Trang", "id": "1572151", "status": 200, "endpoint": "maps.mail.ru", "bytes": 341004, "saved": 87151, "pois": 1841, "sec": 19.1}
+{"ts": "2026-11-12 19:57:02", "city": "Kerman", "id": "128234", "status": 200, "endpoint": "maps.mail.ru", "bytes": 123365, "saved": 31585, "pois": 662, "sec": 22.7}
+{"ts": "2026-11-12 19:57:46", "city": "Viana", "id": "2236500", "status": 200, "endpoint": "overpass-api.de", "bytes": 17808, "saved": 5487, "pois": 113, "sec": 36.4}
+{"ts": "2026-11-12 20:01:04", "city": "Bimbo", "id": "2388873", "status": 0, "error": "maps.mail.ru: 返回 0 条"}
+{"ts": "2026-11-12 20:01:37", "city": "Buenaventura", "id": "3688452", "status": 0, "error": "maps.mail.ru: 返回 0 条"}
+{"ts": "2026-11-12 20:01:40", "city": "Lichinga", "id": "1043893", "status": 0, "error": "overpass.osm.ch: 返回 0 条"}
